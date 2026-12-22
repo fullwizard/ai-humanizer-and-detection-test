@@ -3,3 +3,6 @@ pandas
 scikit-learn
 nltk
 ipykernel
+pytest
+openai
+httpx
