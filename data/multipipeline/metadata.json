@@ -1,0 +1,157 @@
+{
+  "pipelines": {
+    "sonnet5-t10-formal": {
+      "model": "[AN] Claude Sonnet 5 - Anthropic",
+      "temperature": 1.0,
+      "template": "formal",
+      "attempts": 240,
+      "ok": 240,
+      "invalid": {},
+      "dup": 0,
+      "kept": 150
+    },
+    "sonnet5-t03-casual": {
+      "model": "[AN] Claude Sonnet 5 - Anthropic",
+      "temperature": 0.3,
+      "template": "casual",
+      "attempts": 240,
+      "ok": 239,
+      "invalid": {
+        "no_final_punctuation": 1
+      },
+      "dup": 0,
+      "kept": 150
+    },
+    "gpt4o-t07-formal": {
+      "model": "[GH] gpt-4o - GitHub Copilot",
+      "temperature": 0.7,
+      "template": "formal",
+      "attempts": 240,
+      "ok": 240,
+      "invalid": {},
+      "dup": 0,
+      "kept": 150
+    },
+    "glm46-t10-formal": {
+      "model": "[ZAI] GLM 4.6 - Z.AI",
+      "temperature": 1.0,
+      "template": "formal",
+      "attempts": 240,
+      "ok": 234,
+      "invalid": {
+        "empty": 6
+      },
+      "dup": 0,
+      "kept": 150
+    },
+    "qwen38-t03-story": {
+      "model": "[FW] Qwen 3.8 Max - Fireworks",
+      "temperature": 0.3,
+      "template": "story",
+      "attempts": 240,
+      "ok": 238,
+      "invalid": {
+        "no_final_punctuation": 2
+      },
+      "dup": 0,
+      "kept": 150
+    },
+    "kimik3-t10-story": {
+      "model": "[FW] Kimi K3 - Fireworks",
+      "temperature": 1.0,
+      "template": "story",
+      "attempts": 240,
+      "ok": 223,
+      "invalid": {
+        "no_final_punctuation": 17
+      },
+      "dup": 0,
+      "kept": 150
+    },
+    "minimax3-t07-formal": {
+      "model": "[FW] MiniMax M3 - Fireworks",
+      "temperature": 0.7,
+      "template": "formal",
+      "attempts": 240,
+      "ok": 209,
+      "invalid": {
+        "empty": 29,
+        "no_final_punctuation": 2
+      },
+      "dup": 0,
+      "kept": 150
+    },
+    "deepseek41-t12-casual": {
+      "model": "[FW] DeepSeek 4.1 Flash - Fireworks",
+      "temperature": 1.2,
+      "template": "casual",
+      "attempts": 240,
+      "ok": 240,
+      "invalid": {},
+      "dup": 0,
+      "kept": 150
+    },
+    "nemotron3-t05-formal": {
+      "model": "[FW] Nemotron 3 Ultra NVFP4 - Fireworks",
+      "temperature": 0.5,
+      "template": "formal",
+      "attempts": 240,
+      "ok": 236,
+      "invalid": {
+        "no_final_punctuation": 1,
+        "empty": 3
+      },
+      "dup": 0,
+      "kept": 150
+    },
+    "glm53f-t10-story": {
+      "model": "[FW] GLM 5.3 Flash - Fireworks",
+      "temperature": 1.0,
+      "template": "story",
+      "attempts": 240,
+      "ok": 220,
+      "invalid": {
+        "no_final_punctuation": 18,
+        "empty": 2
+      },
+      "dup": 0,
+      "kept": 150
+    }
+  },
+  "date": "2026-12-23",
+  "n_ai_rows": 1500,
+  "n_human_rows": 2000,
+  "n_pipelines": 10,
+  "keep_per_pipeline": 150,
+  "human_per_source": 1000,
+  "human_seed": 42,
+  "total_generation_tokens": 5652374,
+  "total_generation_attempts": 2400,
+  "cost_estimate_usd": 3.39,
+  "cost_per_mtok_usd": 0.6,
+  "human_dropped_as_ai_collision": 0,
+  "human_source": "data/deepseek/human_5000.csv",
+  "templates": {
+    "formal": {
+      "pair_calib": 1.25,
+      "prompt_min": 60,
+      "prompt_max": 500,
+      "val_min": 50,
+      "val_max": 650
+    },
+    "casual": {
+      "pair_calib": 0.95,
+      "prompt_min": 60,
+      "prompt_max": 200,
+      "val_min": 45,
+      "val_max": 400
+    },
+    "story": {
+      "pair_calib": 1.15,
+      "prompt_min": 55,
+      "prompt_max": 200,
+      "val_min": 45,
+      "val_max": 300
+    }
+  }
+}
