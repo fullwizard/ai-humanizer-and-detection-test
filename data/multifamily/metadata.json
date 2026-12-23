@@ -1,0 +1,156 @@
+{
+  "dataset": "ai-text-detection multi-family half",
+  "date": "2026-12-22",
+  "description": "AI texts from 8 model families generated on one fixed, content-paired prompt set (250 prompts/model: 125 scientific-abstract, 125 short-fiction), plus a balanced sample of the existing human pool as the shared negative class. Intended for leave-one-family-out detection experiments.",
+  "ai_router": "https://router.rewis/v1",
+  "prompt_set": {
+    "total": 250,
+    "sci": 125,
+    "story": 125,
+    "paired_with": "data/deepseek/human_5000.csv",
+    "note": "identical prompts for every model"
+  },
+  "generation": {
+    "reasoning_effort": "none",
+    "temperature": 1.0,
+    "max_tokens": 8000,
+    "concurrency": 16
+  },
+  "inclusion_rule": "non-empty, non-refusal, ends with punctuation, wc>=genlib lower bound; genlib strict verdict kept in raw",
+  "models": [
+    {
+      "slug": "claude-sonnet-5",
+      "model_id": "[AN] Claude Sonnet 5 - Anthropic",
+      "family": "anthropic",
+      "attempts": 250,
+      "kept": 247,
+      "kept_by_domain": {
+        "sci": 125,
+        "story": 122
+      },
+      "strict_ok": 148,
+      "dropped": 3,
+      "tokens": 233814
+    },
+    {
+      "slug": "gpt-4o",
+      "model_id": "[GH] gpt-4o - GitHub Copilot",
+      "family": "openai",
+      "attempts": 250,
+      "kept": 244,
+      "kept_by_domain": {
+        "sci": 125,
+        "story": 119
+      },
+      "strict_ok": 149,
+      "dropped": 6,
+      "tokens": 642926
+    },
+    {
+      "slug": "glm-4.6",
+      "model_id": "[ZAI] GLM 4.6 - Z.AI",
+      "family": "zhipu",
+      "attempts": 250,
+      "kept": 245,
+      "kept_by_domain": {
+        "sci": 123,
+        "story": 122
+      },
+      "strict_ok": 145,
+      "dropped": 5,
+      "tokens": 359384
+    },
+    {
+      "slug": "qwen-3.8-max",
+      "model_id": "[FW] Qwen 3.8 Max - Fireworks",
+      "family": "alibaba",
+      "attempts": 250,
+      "kept": 244,
+      "kept_by_domain": {
+        "sci": 125,
+        "story": 119
+      },
+      "strict_ok": 168,
+      "dropped": 6,
+      "tokens": 365811
+    },
+    {
+      "slug": "kimi-k3",
+      "model_id": "[FW] Kimi K3 - Fireworks",
+      "family": "moonshot",
+      "attempts": 250,
+      "kept": 247,
+      "kept_by_domain": {
+        "sci": 124,
+        "story": 123
+      },
+      "strict_ok": 207,
+      "dropped": 3,
+      "tokens": 147244
+    },
+    {
+      "slug": "minimax-m3",
+      "model_id": "[FW] MiniMax M3 - Fireworks",
+      "family": "minimax",
+      "attempts": 250,
+      "kept": 247,
+      "kept_by_domain": {
+        "sci": 125,
+        "story": 122
+      },
+      "strict_ok": 210,
+      "dropped": 3,
+      "tokens": 165495
+    },
+    {
+      "slug": "nemotron-3-ultra",
+      "model_id": "[FW] Nemotron 3 Ultra NVFP4 - Fireworks",
+      "family": "nvidia",
+      "attempts": 250,
+      "kept": 239,
+      "kept_by_domain": {
+        "sci": 124,
+        "story": 115
+      },
+      "strict_ok": 201,
+      "dropped": 11,
+      "tokens": 143265
+    },
+    {
+      "slug": "deepseek-4.1-flash",
+      "model_id": "[FW] DeepSeek 4.1 Flash - Fireworks",
+      "family": "deepseek",
+      "attempts": 250,
+      "kept": 249,
+      "kept_by_domain": {
+        "sci": 125,
+        "story": 124
+      },
+      "strict_ok": 247,
+      "dropped": 1,
+      "tokens": 132732
+    }
+  ],
+  "counts": {
+    "total": 3962,
+    "ai": 1962,
+    "human": 2000,
+    "human_per_domain": 1000,
+    "human_seed": 42,
+    "by_model": {
+      "claude-sonnet-5": 247,
+      "gpt-4o": 244,
+      "glm-4.6": 245,
+      "qwen-3.8-max": 244,
+      "kimi-k3": 247,
+      "minimax-m3": 247,
+      "nemotron-3-ultra": 239,
+      "deepseek-4.1-flash": 249
+    }
+  },
+  "tokens": {
+    "total": 2190671
+  },
+  "cost_usd_estimate": 1.31,
+  "cost_note": "rough estimate at $0.6/M tokens blended; actual per-model pricing differs"
+}
