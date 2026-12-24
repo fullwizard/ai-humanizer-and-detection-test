@@ -1,0 +1,133 @@
+{
+  "detector": "tfidf_baseline_replica",
+  "eval_set": "data/phase0/eval_sets/esl_human.jsonl",
+  "n": 500,
+  "n_human": 500,
+  "n_ai": 0,
+  "accuracy_at_0_5": 0.998,
+  "ai_f1_at_0_5": 0.0,
+  "roc_auc": null,
+  "confusion_matrix_at_0_5": {
+    "tn": 499,
+    "fp": 1,
+    "fn": 0,
+    "tp": 0
+  },
+  "fixed_fpr": {
+    "0.01": {
+      "threshold": 0.35674851514950684,
+      "global": {
+        "recall": null,
+        "precision": 0.0,
+        "fpr": 0.01,
+        "tp": 0,
+        "fp": 5,
+        "fn": 0,
+        "tn": 495,
+        "n": 500
+      },
+      "per_genre": {
+        "esl_student": {
+          "recall": null,
+          "precision": 0.0,
+          "fpr": 0.01,
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "tn": 495,
+          "n": 500
+        }
+      },
+      "per_length_bin": {
+        "200-400": {
+          "recall": null,
+          "precision": 0.0,
+          "fpr": 0.01327433628318584,
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "tn": 223,
+          "n": 226
+        },
+        "<200": {
+          "recall": null,
+          "precision": null,
+          "fpr": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 41,
+          "n": 41
+        },
+        ">400": {
+          "recall": null,
+          "precision": 0.0,
+          "fpr": 0.008583690987124463,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "tn": 231,
+          "n": 233
+        }
+      }
+    },
+    "0.05": {
+      "threshold": 0.25928341535432126,
+      "global": {
+        "recall": null,
+        "precision": 0.0,
+        "fpr": 0.05,
+        "tp": 0,
+        "fp": 25,
+        "fn": 0,
+        "tn": 475,
+        "n": 500
+      },
+      "per_genre": {
+        "esl_student": {
+          "recall": null,
+          "precision": 0.0,
+          "fpr": 0.05,
+          "tp": 0,
+          "fp": 25,
+          "fn": 0,
+          "tn": 475,
+          "n": 500
+        }
+      },
+      "per_length_bin": {
+        "200-400": {
+          "recall": null,
+          "precision": 0.0,
+          "fpr": 0.05752212389380531,
+          "tp": 0,
+          "fp": 13,
+          "fn": 0,
+          "tn": 213,
+          "n": 226
+        },
+        "<200": {
+          "recall": null,
+          "precision": 0.0,
+          "fpr": 0.0975609756097561,
+          "tp": 0,
+          "fp": 4,
+          "fn": 0,
+          "tn": 37,
+          "n": 41
+        },
+        ">400": {
+          "recall": null,
+          "precision": 0.0,
+          "fpr": 0.034334763948497854,
+          "tp": 0,
+          "fp": 8,
+          "fn": 0,
+          "tn": 225,
+          "n": 233
+        }
+      }
+    }
+  },
+  "thresholds_source": "derived-on-eval-set"
+}

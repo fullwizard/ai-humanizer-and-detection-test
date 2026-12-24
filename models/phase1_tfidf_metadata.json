@@ -1,0 +1,39 @@
+{
+  "recipe": "word TF-IDF (1,2) + char TF-IDF (3,5), min_df=3, sublinear_tf, union -> LogisticRegression(max_iter=1000)",
+  "trained_at": "2026-12-24T06:45:29.827178+00:00",
+  "variants": {
+    "baseline-replica": {
+      "train_rows": 5000,
+      "train_ai_rows": 2500,
+      "heldout_combined_half": {
+        "accuracy_at_0_5": 0.9904,
+        "ai_f1_at_0_5": 0.9903846153846154,
+        "roc_auc": 0.99951024
+      },
+      "artifact": "models/phase1_tfidf_baseline_replica.joblib",
+      "size_mb": 3.6
+    },
+    "phase1-only": {
+      "train_rows": 2507,
+      "train_ai_rows": 1987,
+      "heldout_combined_half": {
+        "accuracy_at_0_5": 0.6756,
+        "ai_f1_at_0_5": 0.7403138008325327,
+        "roc_auc": 0.8454718399999999
+      },
+      "artifact": "models/phase1_tfidf_phase1_only.joblib",
+      "size_mb": 2.5
+    },
+    "phase1-combined": {
+      "train_rows": 7507,
+      "train_ai_rows": 4487,
+      "heldout_combined_half": {
+        "accuracy_at_0_5": 0.9788,
+        "ai_f1_at_0_5": 0.9787830264211369,
+        "roc_auc": 0.9982
+      },
+      "artifact": "models/phase1_tfidf_phase1_combined.joblib",
+      "size_mb": 4.8
+    }
+  }
+}

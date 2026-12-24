@@ -1,0 +1,104 @@
+{
+  "dataset": "phase1 mirror-pair pilot",
+  "date": "2026-12-24",
+  "description": "Content-paired mirror pairs: every AI text is generated on the topic/prompt of one human source text (ELLIPSE student essays for domain=essay; RAID human docs, reddit+reviews domains, for domain=casual). The same fixed job set went to all six router models.",
+  "dedupe": "human sources deduped against ALL frozen phase-0 eval sets (14 genre sets + esl_human) with normalized 8-word shingles",
+  "domains": {
+    "essay": "school essays (ELLIPSE-sourced)",
+    "casual": "casual blog/chat posts (RAID reddit+reviews)"
+  },
+  "human_pool": {
+    "n": 520,
+    "by_domain": {
+      "casual": 260,
+      "essay": 260
+    },
+    "file": "data/phase1/human_pool.csv"
+  },
+  "generation": {
+    "temperature": 1.0,
+    "max_tokens": 4000,
+    "reasoning_effort": "none",
+    "concurrency": 16,
+    "raw_dir": "data/phase1/raw/ (not committed)"
+  },
+  "models": {
+    "claude-sonnet-5": {
+      "attempts": 340,
+      "kept": 337,
+      "dropped": 3,
+      "tokens": 389518,
+      "prompt_tokens": 232117,
+      "completion_tokens": 157401,
+      "cost_estimate_usd": 3.0574
+    },
+    "deepseek-4.1-flash": {
+      "attempts": 340,
+      "kept": 321,
+      "dropped": 19,
+      "tokens": 257574,
+      "prompt_tokens": 167033,
+      "completion_tokens": 90541,
+      "cost_estimate_usd": 0.244
+    },
+    "glm-4.6": {
+      "attempts": 343,
+      "kept": 332,
+      "dropped": 11,
+      "tokens": 498146,
+      "prompt_tokens": 226507,
+      "completion_tokens": 271639,
+      "cost_estimate_usd": 0.7335
+    },
+    "gpt-4o": {
+      "attempts": 340,
+      "kept": 336,
+      "dropped": 4,
+      "tokens": 790704,
+      "prompt_tokens": 670160,
+      "completion_tokens": 120544,
+      "cost_estimate_usd": 2.8808
+    },
+    "kimi-k3": {
+      "attempts": 340,
+      "kept": 328,
+      "dropped": 12,
+      "tokens": 269918,
+      "prompt_tokens": 170697,
+      "completion_tokens": 99221,
+      "cost_estimate_usd": 0.3505
+    },
+    "qwen-3.8-max": {
+      "attempts": 340,
+      "kept": 333,
+      "dropped": 7,
+      "tokens": 363564,
+      "prompt_tokens": 172867,
+      "completion_tokens": 190697,
+      "cost_estimate_usd": 0.3272
+    }
+  },
+  "cost": {
+    "estimate_usd_total": 7.59,
+    "note": "estimated from public list prices per 1M tokens; router billing may differ"
+  },
+  "dataset_rows": 2507,
+  "rows_by": {
+    "type_model": {
+      "type=0/model=human": 520,
+      "type=1/model=claude-sonnet-5": 337,
+      "type=1/model=deepseek-4.1-flash": 321,
+      "type=1/model=glm-4.6": 332,
+      "type=1/model=gpt-4o": 336,
+      "type=1/model=kimi-k3": 328,
+      "type=1/model=qwen-3.8-max": 333
+    },
+    "type_domain": {
+      "type=0/domain=casual": 260,
+      "type=0/domain=essay": 260,
+      "type=1/domain=casual": 975,
+      "type=1/domain=essay": 1012
+    }
+  },
+  "duplicates_dropped": 0
+}
