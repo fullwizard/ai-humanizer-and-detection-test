@@ -1,0 +1,51 @@
+{
+  "detector": "baseline-wordchar-tfidf-lr",
+  "eval_set": "pooled(academic.jsonl, books.jsonl, eli5.jsonl, finance.jsonl, howto.jsonl, medicine.jsonl, news.jsonl, poetry.jsonl, qa.jsonl, recipes.jsonl, reddit.jsonl, reviews.jsonl, tb_news.jsonl, wiki.jsonl)",
+  "created_at": "2026-12-24T04:02:16.960666+00:00",
+  "thresholds_source": "derived-on-eval-set",
+  "thresholds": {
+    "0.01": 0.6972573830590413,
+    "0.05": 0.544256149797958
+  },
+  "measured": {
+    "0.01": {
+      "fpr": 0.009976176295413936,
+      "recall": 0.007840772014475271,
+      "precision": 0.4369747899159664
+    },
+    "0.05": {
+      "fpr": 0.049880881477069684,
+      "recall": 0.04463208685162847,
+      "precision": 0.46909667194928684
+    }
+  },
+  "extra": {
+    "eval_sets": [
+      "data/phase0/eval_sets/academic.jsonl",
+      "data/phase0/eval_sets/books.jsonl",
+      "data/phase0/eval_sets/eli5.jsonl",
+      "data/phase0/eval_sets/finance.jsonl",
+      "data/phase0/eval_sets/howto.jsonl",
+      "data/phase0/eval_sets/medicine.jsonl",
+      "data/phase0/eval_sets/news.jsonl",
+      "data/phase0/eval_sets/poetry.jsonl",
+      "data/phase0/eval_sets/qa.jsonl",
+      "data/phase0/eval_sets/recipes.jsonl",
+      "data/phase0/eval_sets/reddit.jsonl",
+      "data/phase0/eval_sets/reviews.jsonl",
+      "data/phase0/eval_sets/tb_news.jsonl",
+      "data/phase0/eval_sets/wiki.jsonl"
+    ],
+    "training": {
+      "train_rows": 5000,
+      "heldout_rows": 5000,
+      "heldout_report": {
+        "accuracy_at_0_5": 0.9904,
+        "ai_f1_at_0_5": 0.9903846153846154,
+        "roc_auc": 0.99951024
+      },
+      "training_csv": "/home/rewis/projects/ai-humanizer-and-detection-test/.claude/worktrees/agent-a89cef5033ade91e4/Combined_Dataset.csv",
+      "split": "train_test_split(test_size=0.5, random_state=0, stratify=type)"
+    }
+  }
+}
