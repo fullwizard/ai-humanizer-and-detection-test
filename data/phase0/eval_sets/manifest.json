@@ -1,0 +1,477 @@
+{
+  "frozen": true,
+  "created": "2026-12-24",
+  "seed": 20221231,
+  "target_per_class": 500,
+  "min_words": 40,
+  "dedup": "normalized 8-word shingles vs Combined_Dataset.csv (training corpus) and cross-pool",
+  "genres": {
+    "academic": {
+      "human": {
+        "n": 500,
+        "pool": 4574,
+        "sources": {
+          "m4": 250,
+          "raid": 250
+        },
+        "models": {
+          "human": 500
+        }
+      },
+      "ai": {
+        "n": 500,
+        "pool": 5331,
+        "sources": {
+          "m4": 78,
+          "raid": 422
+        },
+        "models": {
+          "arxiv_chatGPT": 39,
+          "arxiv_davinci": 39,
+          "chatgpt": 39,
+          "cohere": 39,
+          "cohere-chat": 39,
+          "gpt2": 39,
+          "gpt3": 38,
+          "gpt4": 38,
+          "llama-chat": 38,
+          "mistral": 38,
+          "mistral-chat": 38,
+          "mpt": 38,
+          "mpt-chat": 38
+        }
+      }
+    },
+    "books": {
+      "human": {
+        "n": 500,
+        "pool": 5823,
+        "sources": {
+          "gutenberg": 250,
+          "raid": 250
+        },
+        "models": {
+          "human": 500
+        }
+      },
+      "ai": {
+        "n": 500,
+        "pool": 3623,
+        "sources": {
+          "raid": 500
+        },
+        "models": {
+          "chatgpt": 46,
+          "cohere": 46,
+          "cohere-chat": 46,
+          "gpt2": 46,
+          "gpt3": 46,
+          "gpt4": 45,
+          "llama-chat": 45,
+          "mistral": 45,
+          "mistral-chat": 45,
+          "mpt": 45,
+          "mpt-chat": 45
+        }
+      }
+    },
+    "eli5": {
+      "human": {
+        "n": 500,
+        "pool": 30989,
+        "sources": {
+          "hc3": 500
+        },
+        "models": {
+          "human": 500
+        }
+      },
+      "ai": {
+        "n": 500,
+        "pool": 7387,
+        "sources": {
+          "hc3": 500
+        },
+        "models": {
+          "chatgpt": 500
+        }
+      }
+    },
+    "finance": {
+      "human": {
+        "n": 500,
+        "pool": 3432,
+        "sources": {
+          "hc3": 500
+        },
+        "models": {
+          "human": 500
+        }
+      },
+      "ai": {
+        "n": 500,
+        "pool": 1227,
+        "sources": {
+          "hc3": 500
+        },
+        "models": {
+          "chatgpt": 500
+        }
+      }
+    },
+    "howto": {
+      "human": {
+        "n": 500,
+        "pool": 2442,
+        "sources": {
+          "m4": 500
+        },
+        "models": {
+          "human": 500
+        }
+      },
+      "ai": {
+        "n": 500,
+        "pool": 2202,
+        "sources": {
+          "m4": 500
+        },
+        "models": {
+          "wikihow_bloomz": 1,
+          "wikihow_chatGPT": 250,
+          "wikihow_davinci": 249
+        }
+      }
+    },
+    "medicine": {
+      "human": {
+        "n": 500,
+        "pool": 692,
+        "sources": {
+          "hc3": 500
+        },
+        "models": {
+          "human": 500
+        }
+      },
+      "ai": {
+        "n": 132,
+        "pool": 132,
+        "sources": {
+          "hc3": 132
+        },
+        "models": {
+          "chatgpt": 132
+        }
+      }
+    },
+    "news": {
+      "human": {
+        "n": 500,
+        "pool": 1466,
+        "sources": {
+          "raid": 500
+        },
+        "models": {
+          "human": 500
+        }
+      },
+      "ai": {
+        "n": 500,
+        "pool": 4621,
+        "sources": {
+          "raid": 500
+        },
+        "models": {
+          "chatgpt": 46,
+          "cohere": 46,
+          "cohere-chat": 46,
+          "gpt2": 46,
+          "gpt3": 46,
+          "gpt4": 45,
+          "llama-chat": 45,
+          "mistral": 45,
+          "mistral-chat": 45,
+          "mpt": 45,
+          "mpt-chat": 45
+        }
+      }
+    },
+    "poetry": {
+      "human": {
+        "n": 500,
+        "pool": 1706,
+        "sources": {
+          "raid": 500
+        },
+        "models": {
+          "human": 500
+        }
+      },
+      "ai": {
+        "n": 500,
+        "pool": 5341,
+        "sources": {
+          "raid": 500
+        },
+        "models": {
+          "chatgpt": 46,
+          "cohere": 46,
+          "cohere-chat": 46,
+          "gpt2": 46,
+          "gpt3": 46,
+          "gpt4": 45,
+          "llama-chat": 45,
+          "mistral": 45,
+          "mistral-chat": 45,
+          "mpt": 45,
+          "mpt-chat": 45
+        }
+      }
+    },
+    "qa": {
+      "human": {
+        "n": 216,
+        "pool": 216,
+        "sources": {
+          "hc3": 216
+        },
+        "models": {
+          "human": 216
+        }
+      },
+      "ai": {
+        "n": 500,
+        "pool": 1281,
+        "sources": {
+          "hc3": 500
+        },
+        "models": {
+          "chatgpt": 500
+        }
+      }
+    },
+    "recipes": {
+      "human": {
+        "n": 500,
+        "pool": 1178,
+        "sources": {
+          "raid": 500
+        },
+        "models": {
+          "human": 500
+        }
+      },
+      "ai": {
+        "n": 500,
+        "pool": 1514,
+        "sources": {
+          "raid": 500
+        },
+        "models": {
+          "chatgpt": 7,
+          "cohere": 37,
+          "cohere-chat": 34,
+          "gpt2": 67,
+          "gpt3": 30,
+          "gpt4": 26,
+          "llama-chat": 35,
+          "mistral": 66,
+          "mistral-chat": 66,
+          "mpt": 66,
+          "mpt-chat": 66
+        }
+      }
+    },
+    "reddit": {
+      "human": {
+        "n": 500,
+        "pool": 4636,
+        "sources": {
+          "m4": 250,
+          "raid": 250
+        },
+        "models": {
+          "human": 500
+        }
+      },
+      "ai": {
+        "n": 500,
+        "pool": 11234,
+        "sources": {
+          "m4": 108,
+          "raid": 392
+        },
+        "models": {
+          "reddit_chatGPT": 36,
+          "reddit_davinci": 36,
+          "reddit_flant5": 36,
+          "chatgpt": 36,
+          "cohere": 36,
+          "cohere-chat": 36,
+          "gpt2": 36,
+          "gpt3": 36,
+          "gpt4": 36,
+          "llama-chat": 36,
+          "mistral": 35,
+          "mistral-chat": 35,
+          "mpt": 35,
+          "mpt-chat": 35
+        }
+      }
+    },
+    "reviews": {
+      "human": {
+        "n": 500,
+        "pool": 868,
+        "sources": {
+          "raid": 500
+        },
+        "models": {
+          "human": 500
+        }
+      },
+      "ai": {
+        "n": 500,
+        "pool": 1585,
+        "sources": {
+          "raid": 500
+        },
+        "models": {
+          "chatgpt": 23,
+          "cohere": 48,
+          "cohere-chat": 48,
+          "gpt2": 48,
+          "gpt3": 48,
+          "gpt4": 48,
+          "llama-chat": 48,
+          "mistral": 48,
+          "mistral-chat": 47,
+          "mpt": 47,
+          "mpt-chat": 47
+        }
+      }
+    },
+    "tb_news": {
+      "human": {
+        "n": 500,
+        "pool": 1835,
+        "sources": {
+          "turingbench": 500
+        },
+        "models": {
+          "human": 500
+        }
+      },
+      "ai": {
+        "n": 500,
+        "pool": 2503,
+        "sources": {
+          "turingbench": 500
+        },
+        "models": {
+          "TT_ctrl": 100,
+          "TT_gpt2_large": 100,
+          "TT_gpt2_xl": 100,
+          "TT_gpt3": 100,
+          "TT_grover_base": 100
+        }
+      }
+    },
+    "wiki": {
+      "human": {
+        "n": 500,
+        "pool": 4684,
+        "sources": {
+          "hc3": 167,
+          "m4": 167,
+          "raid": 166
+        },
+        "models": {
+          "human": 500
+        }
+      },
+      "ai": {
+        "n": 500,
+        "pool": 6930,
+        "sources": {
+          "hc3": 36,
+          "m4": 72,
+          "raid": 392
+        },
+        "models": {
+          "chatgpt": 72,
+          "wikipedia_chatgpt": 36,
+          "wikipedia_davinci": 36,
+          "cohere": 36,
+          "cohere-chat": 36,
+          "gpt2": 36,
+          "gpt3": 36,
+          "gpt4": 36,
+          "llama-chat": 36,
+          "mistral": 35,
+          "mistral-chat": 35,
+          "mpt": 35,
+          "mpt-chat": 35
+        }
+      }
+    }
+  },
+  "esl_set": {
+    "file": "esl_human.jsonl",
+    "n": 500,
+    "pool": 2445,
+    "sources": {
+      "ellipse": 500
+    },
+    "note": "human-only; a detector's score distribution here measures its false-positive rate on ESL/student writing"
+  },
+  "files": {
+    "academic.jsonl": {
+      "lines": 1000
+    },
+    "books.jsonl": {
+      "lines": 1000
+    },
+    "eli5.jsonl": {
+      "lines": 1000
+    },
+    "esl_human.jsonl": {
+      "lines": 500
+    },
+    "finance.jsonl": {
+      "lines": 1000
+    },
+    "howto.jsonl": {
+      "lines": 1000
+    },
+    "medicine.jsonl": {
+      "lines": 632
+    },
+    "news.jsonl": {
+      "lines": 1000
+    },
+    "poetry.jsonl": {
+      "lines": 1000
+    },
+    "qa.jsonl": {
+      "lines": 716
+    },
+    "recipes.jsonl": {
+      "lines": 1000
+    },
+    "reddit.jsonl": {
+      "lines": 1000
+    },
+    "reviews.jsonl": {
+      "lines": 1000
+    },
+    "tb_news.jsonl": {
+      "lines": 1000
+    },
+    "wiki.jsonl": {
+      "lines": 1000
+    }
+  },
+  "checksums": "checksums.sha256"
+}

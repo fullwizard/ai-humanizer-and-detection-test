@@ -2,3 +2,17 @@
 __pycache__/
 .ipynb_checkpoints/
 .env
+
+# phase-0 raw downloads (manifests + eval_sets are committed, raw files are not)
+data/phase0/raid/raw/
+data/phase0/m4/*.jsonl
+data/phase0/hc3/*.jsonl
+data/phase0/human_pre2022/*.txt
+data/phase0/turingbench/*.zip
+data/phase0/esl/*.csv
+
+# phase-1: raw router generations stay local (slim usage log + dataset.csv +
+# manifest are committed); the DistilBERT artifact dir is too big for git
+data/phase1/raw/
+models/phase1_distilbert/
+models/*.safetensors

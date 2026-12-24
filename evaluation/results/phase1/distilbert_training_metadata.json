@@ -1,0 +1,18 @@
+{
+  "base": "distilbert-base-uncased",
+  "max_len": 320,
+  "epochs": 2,
+  "batch_size": 16,
+  "lr": 2e-05,
+  "train_rows": 7107,
+  "train_ai": 4261,
+  "val_rows": 400,
+  "train_composition": "Combined_Dataset 50% train half (random_state=0) + full data/phase1/dataset.csv",
+  "trained_at": "2026-12-24T08:13:34.768478+00:00",
+  "wall_minutes": 47.7,
+  "final": {
+    "val_roc_auc": 0.9986522225612857,
+    "val_acc_0.5": 0.975
+  },
+  "artifact": "models/phase1_distilbert"
+}

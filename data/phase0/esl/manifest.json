@@ -1,0 +1,38 @@
+{
+  "name": "ESL / student writing (human-only false-positive probe)",
+  "downloaded": "2026-12-24",
+  "usable": [
+    {
+      "name": "ELLIPSE Corpus (English Language Learner Insight, Proficiency and Skills Evaluation)",
+      "file": "ELLIPSE_Final_github_train.csv",
+      "size": "9.5 MB",
+      "rows": 3911,
+      "source_url": "https://github.com/scrosseye/ELLIPSE-Corpus",
+      "download_url": "https://raw.githubusercontent.com/scrosseye/ELLIPSE-Corpus/main/ELLIPSE_Final_github_train.csv",
+      "license": "Research use (corpus authors' repo; the same data as Kaggle Feedback Prize 3)",
+      "notes": "Essays by US English-language learners, grades 8-12; column full_text is the essay. This is the committed ESL eval set (esl_human.jsonl)."
+    }
+  ],
+  "gated_or_unavailable": [
+    {
+      "name": "TOEFL11 (ETS Corpus of Non-Native Written English)",
+      "status": "GATED",
+      "detail": "Distributed by ETS via LDC/ETS request form; requires signed license. Not fetched."
+    },
+    {
+      "name": "PERSUADE 2.0",
+      "status": "KAGGLE-GATED",
+      "detail": "Requires accepting the Kaggle Feedback Prize 3 competition terms with an account. Not fetched. ELLIPSE covers the same student-essay distribution."
+    },
+    {
+      "name": "ICNALE",
+      "status": "REGISTRATION-REQUIRED",
+      "detail": "Aiming for IEEE / Chuo University corpus; requires an application approved by the maintainers. Not fetched."
+    },
+    {
+      "name": "PELIC (Pittsburgh English Language Institute Corpus)",
+      "status": "PUBLIC BUT UNFETCHABLE HERE",
+      "detail": "https://github.com/ELI-Data-Mining-Group/PELIC-dataset is public but its corpus CSVs are Git LFS objects; the media endpoint returned empty responses in this environment. ELLIPSE is used instead; PELIC can be added later by cloning that repo with git-lfs installed."
+    }
+  ]
+}
