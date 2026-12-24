@@ -1,0 +1,393 @@
+{
+  "detector": "distilbert_phase1",
+  "eval_set": "pooled(data/phase0/eval_sets/academic.jsonl, data/phase0/eval_sets/books.jsonl, data/phase0/eval_sets/eli5.jsonl, data/phase0/eval_sets/finance.jsonl, data/phase0/eval_sets/howto.jsonl, data/phase0/eval_sets/medicine.jsonl, data/phase0/eval_sets/news.jsonl, data/phase0/eval_sets/poetry.jsonl, data/phase0/eval_sets/qa.jsonl, data/phase0/eval_sets/recipes.jsonl, data/phase0/eval_sets/reddit.jsonl, data/phase0/eval_sets/reviews.jsonl, data/phase0/eval_sets/tb_news.jsonl, data/phase0/eval_sets/wiki.jsonl)",
+  "n": 13348,
+  "n_human": 6716,
+  "n_ai": 6632,
+  "accuracy_at_0_5": 0.5330386574767756,
+  "ai_f1_at_0_5": 0.16369247282973298,
+  "roc_auc": 0.6249502924438768,
+  "confusion_matrix_at_0_5": {
+    "tn": 6505,
+    "fp": 211,
+    "fn": 6022,
+    "tp": 610
+  },
+  "fixed_fpr": {
+    "0.01": {
+      "threshold": 0.9949305653572083,
+      "global": {
+        "recall": 0.04146562123039807,
+        "precision": 0.804093567251462,
+        "fpr": 0.009976176295413936,
+        "tp": 275,
+        "fp": 67,
+        "fn": 6357,
+        "tn": 6649,
+        "n": 13348
+      },
+      "per_genre": {
+        "academic": {
+          "recall": 0.008,
+          "precision": 1.0,
+          "fpr": 0.0,
+          "tp": 4,
+          "fp": 0,
+          "fn": 496,
+          "tn": 500,
+          "n": 1000
+        },
+        "books": {
+          "recall": 0.126,
+          "precision": 0.8289473684210527,
+          "fpr": 0.026,
+          "tp": 63,
+          "fp": 13,
+          "fn": 437,
+          "tn": 487,
+          "n": 1000
+        },
+        "eli5": {
+          "recall": 0.01,
+          "precision": 0.4166666666666667,
+          "fpr": 0.014,
+          "tp": 5,
+          "fp": 7,
+          "fn": 495,
+          "tn": 493,
+          "n": 1000
+        },
+        "finance": {
+          "recall": 0.016,
+          "precision": 0.5,
+          "fpr": 0.016,
+          "tp": 8,
+          "fp": 8,
+          "fn": 492,
+          "tn": 492,
+          "n": 1000
+        },
+        "howto": {
+          "recall": 0.148,
+          "precision": 1.0,
+          "fpr": 0.0,
+          "tp": 74,
+          "fp": 0,
+          "fn": 426,
+          "tn": 500,
+          "n": 1000
+        },
+        "medicine": {
+          "recall": 0.0,
+          "precision": 0.0,
+          "fpr": 0.002,
+          "tp": 0,
+          "fp": 1,
+          "fn": 132,
+          "tn": 499,
+          "n": 632
+        },
+        "news": {
+          "recall": 0.034,
+          "precision": 0.68,
+          "fpr": 0.016,
+          "tp": 17,
+          "fp": 8,
+          "fn": 483,
+          "tn": 492,
+          "n": 1000
+        },
+        "poetry": {
+          "recall": 0.03,
+          "precision": 0.5769230769230769,
+          "fpr": 0.022,
+          "tp": 15,
+          "fp": 11,
+          "fn": 485,
+          "tn": 489,
+          "n": 1000
+        },
+        "qa": {
+          "recall": 0.0,
+          "precision": 0.0,
+          "fpr": 0.004629629629629629,
+          "tp": 0,
+          "fp": 1,
+          "fn": 500,
+          "tn": 215,
+          "n": 716
+        },
+        "recipes": {
+          "recall": 0.0,
+          "precision": 0.0,
+          "fpr": 0.004,
+          "tp": 0,
+          "fp": 2,
+          "fn": 500,
+          "tn": 498,
+          "n": 1000
+        },
+        "reddit": {
+          "recall": 0.116,
+          "precision": 0.8529411764705882,
+          "fpr": 0.02,
+          "tp": 58,
+          "fp": 10,
+          "fn": 442,
+          "tn": 490,
+          "n": 1000
+        },
+        "reviews": {
+          "recall": 0.05,
+          "precision": 0.9615384615384616,
+          "fpr": 0.002,
+          "tp": 25,
+          "fp": 1,
+          "fn": 475,
+          "tn": 499,
+          "n": 1000
+        },
+        "tb_news": {
+          "recall": 0.006,
+          "precision": 0.375,
+          "fpr": 0.01,
+          "tp": 3,
+          "fp": 5,
+          "fn": 497,
+          "tn": 495,
+          "n": 1000
+        },
+        "wiki": {
+          "recall": 0.006,
+          "precision": 1.0,
+          "fpr": 0.0,
+          "tp": 3,
+          "fp": 0,
+          "fn": 497,
+          "tn": 500,
+          "n": 1000
+        }
+      },
+      "per_length_bin": {
+        "200-400": {
+          "recall": 0.05350553505535055,
+          "precision": 0.8238636363636364,
+          "fpr": 0.011248185776487663,
+          "tp": 145,
+          "fp": 31,
+          "fn": 2565,
+          "tn": 2725,
+          "n": 5466
+        },
+        "<200": {
+          "recall": 0.017506791427709025,
+          "precision": 0.7341772151898734,
+          "fpr": 0.007352941176470588,
+          "tp": 58,
+          "fp": 21,
+          "fn": 3255,
+          "tn": 2835,
+          "n": 6169
+        },
+        ">400": {
+          "recall": 0.11822660098522167,
+          "precision": 0.8275862068965517,
+          "fpr": 0.01358695652173913,
+          "tp": 72,
+          "fp": 15,
+          "fn": 537,
+          "tn": 1089,
+          "n": 1713
+        }
+      }
+    },
+    "0.05": {
+      "threshold": 0.03911176696419716,
+      "global": {
+        "recall": 0.1462605548854041,
+        "precision": 0.7432950191570882,
+        "fpr": 0.049880881477069684,
+        "tp": 970,
+        "fp": 335,
+        "fn": 5662,
+        "tn": 6381,
+        "n": 13348
+      },
+      "per_genre": {
+        "academic": {
+          "recall": 0.098,
+          "precision": 0.8305084745762712,
+          "fpr": 0.02,
+          "tp": 49,
+          "fp": 10,
+          "fn": 451,
+          "tn": 490,
+          "n": 1000
+        },
+        "books": {
+          "recall": 0.352,
+          "precision": 0.822429906542056,
+          "fpr": 0.076,
+          "tp": 176,
+          "fp": 38,
+          "fn": 324,
+          "tn": 462,
+          "n": 1000
+        },
+        "eli5": {
+          "recall": 0.056,
+          "precision": 0.5384615384615384,
+          "fpr": 0.048,
+          "tp": 28,
+          "fp": 24,
+          "fn": 472,
+          "tn": 476,
+          "n": 1000
+        },
+        "finance": {
+          "recall": 0.07,
+          "precision": 0.6363636363636364,
+          "fpr": 0.04,
+          "tp": 35,
+          "fp": 20,
+          "fn": 465,
+          "tn": 480,
+          "n": 1000
+        },
+        "howto": {
+          "recall": 0.36,
+          "precision": 0.9782608695652174,
+          "fpr": 0.008,
+          "tp": 180,
+          "fp": 4,
+          "fn": 320,
+          "tn": 496,
+          "n": 1000
+        },
+        "medicine": {
+          "recall": 0.03787878787878788,
+          "precision": 0.35714285714285715,
+          "fpr": 0.018,
+          "tp": 5,
+          "fp": 9,
+          "fn": 127,
+          "tn": 491,
+          "n": 632
+        },
+        "news": {
+          "recall": 0.11,
+          "precision": 0.6875,
+          "fpr": 0.05,
+          "tp": 55,
+          "fp": 25,
+          "fn": 445,
+          "tn": 475,
+          "n": 1000
+        },
+        "poetry": {
+          "recall": 0.156,
+          "precision": 0.7358490566037735,
+          "fpr": 0.056,
+          "tp": 78,
+          "fp": 28,
+          "fn": 422,
+          "tn": 472,
+          "n": 1000
+        },
+        "qa": {
+          "recall": 0.114,
+          "precision": 0.6951219512195121,
+          "fpr": 0.11574074074074074,
+          "tp": 57,
+          "fp": 25,
+          "fn": 443,
+          "tn": 191,
+          "n": 716
+        },
+        "recipes": {
+          "recall": 0.052,
+          "precision": 0.3170731707317073,
+          "fpr": 0.112,
+          "tp": 26,
+          "fp": 56,
+          "fn": 474,
+          "tn": 444,
+          "n": 1000
+        },
+        "reddit": {
+          "recall": 0.268,
+          "precision": 0.7976190476190477,
+          "fpr": 0.068,
+          "tp": 134,
+          "fp": 34,
+          "fn": 366,
+          "tn": 466,
+          "n": 1000
+        },
+        "reviews": {
+          "recall": 0.15,
+          "precision": 0.8928571428571429,
+          "fpr": 0.018,
+          "tp": 75,
+          "fp": 9,
+          "fn": 425,
+          "tn": 491,
+          "n": 1000
+        },
+        "tb_news": {
+          "recall": 0.052,
+          "precision": 0.41935483870967744,
+          "fpr": 0.072,
+          "tp": 26,
+          "fp": 36,
+          "fn": 474,
+          "tn": 464,
+          "n": 1000
+        },
+        "wiki": {
+          "recall": 0.092,
+          "precision": 0.7301587301587301,
+          "fpr": 0.034,
+          "tp": 46,
+          "fp": 17,
+          "fn": 454,
+          "tn": 483,
+          "n": 1000
+        }
+      },
+      "per_length_bin": {
+        "200-400": {
+          "recall": 0.15571955719557196,
+          "precision": 0.7068676716917923,
+          "fpr": 0.0634978229317852,
+          "tp": 422,
+          "fp": 175,
+          "fn": 2288,
+          "tn": 2581,
+          "n": 5466
+        },
+        "<200": {
+          "recall": 0.11017204950196197,
+          "precision": 0.7479508196721312,
+          "fpr": 0.0430672268907563,
+          "tp": 365,
+          "fp": 123,
+          "fn": 2948,
+          "tn": 2733,
+          "n": 6169
+        },
+        ">400": {
+          "recall": 0.30049261083743845,
+          "precision": 0.8318181818181818,
+          "fpr": 0.03351449275362319,
+          "tp": 183,
+          "fp": 37,
+          "fn": 426,
+          "tn": 1067,
+          "n": 1713
+        }
+      }
+    }
+  },
+  "thresholds_source": "derived-on-eval-set"
+}

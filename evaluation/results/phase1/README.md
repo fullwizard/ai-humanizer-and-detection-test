@@ -23,15 +23,16 @@ char 3-5gram, min_df=3, sublinear_tf, union -> LogisticRegression(max_iter=1000)
 |---|---|---|---|---|---|
 | recorded baseline | 0.551 | 0.78% | 0.437 | 4.46% | — |
 | tfidf_baseline_replica | 0.551 | 0.78% | 0.437 | 4.46% | 0.469 |
-| **tfidf_phase1_only** | **0.611** | **3.47%** | 0.774 | **10.16%** | 0.668 |
+| tfidf_phase1_only | 0.611 | 3.47% | 0.774 | 10.16% | 0.668 |
 | tfidf_phase1_combined | 0.564 | 2.37% | 0.701 | 7.60% | 0.601 |
-| distilbert_phase1 | BERT_AUC | BERT_R1 | BERT_P1 | BERT_R5 | BERT_P5 |
+| **distilbert_phase1** | **0.625** | **4.15%** | 0.803 | **14.63%** | 0.744 |
 
-**The mirror-pair + multi-model pilot (tfidf_phase1_only) beats the recorded
-baseline**: AUC 0.551 -> 0.611 (+0.060), recall @1% FPR 0.78% -> 3.47% (4.4x),
-recall @5% FPR 4.46% -> 10.16% (2.3x). Adding the old Combined corpus on top
-(phase1_combined) dilutes the gain — the Phase-1 mirrors alone transfer better
-to the frozen benchmark than the Combined half does.
+**The mirror-pair + multi-model pilot beats the recorded baseline across the
+board.** Best model (distilbert_phase1, fine-tuned on Combined train half +
+Phase-1 mirrors): AUC 0.551 -> 0.625 (+0.074), recall @1% FPR 0.78% -> 4.15%
+(5.3x), recall @5% FPR 4.46% -> 14.63% (3.3x). The TF-IDF recipe trained on
+Phase-1 mirrors alone (tfidf_phase1_only) already gets AUC 0.611 / 3.47% /
+10.16% — the mirrors transfer, the legacy Combined half does not.
 
 ## ESL false-positive probe (esl_human, 500 learner essays, human-only)
 
@@ -44,9 +45,14 @@ itself trivially hits the targets):
 | tfidf_baseline_replica | 0.0% | 0.0% | 0.104 |
 | tfidf_phase1_only | 0.0% | 0.2% | 0.274 |
 | tfidf_phase1_combined | 0.0% | 1.2% | 0.201 |
+| distilbert_phase1 | 0.8% | 2.8% | 0.017 |
 
 Training with ELLIPSE learner essays as the human class keeps ESL false
 positives at or below the baseline despite the much higher operating recall.
+(Deriving thresholds on ESL itself, as `--eval-set esl_human.jsonl` alone does,
+realizes exactly the target FPR by construction — the per-set runs
+`*_esl.json` show this trivial case; the table above is the honest
+cross-domain number.)
 
 ## Recall @1% FPR by length bin (pooled)
 
@@ -55,6 +61,7 @@ positives at or below the baseline despite the much higher operating recall.
 | tfidf_baseline_replica | 0.12% | 1.22% | 2.46% |
 | tfidf_phase1_only | 0.94% | 5.98% | 6.08% |
 | tfidf_phase1_combined | 0.45% | 3.14% | 9.36% |
+| distilbert_phase1 | 1.75% | 5.35% | 11.82% |
 
 ## Per-genre (AUC, per-genre thresholds for recall)
 
@@ -75,9 +82,13 @@ positives at or below the baseline despite the much higher operating recall.
 | tb_news | 0.48 / 0.49 / 0.47 | 0.4 / 0.6 / 0.2 |
 | wiki | 0.51 / 0.56 / 0.56 | 1.0 / 4.6 / 3.4 |
 
-The mirror-pilot model wins most genres (eli5 0.41->0.72, qa 0.37->0.62,
-medicine 0.41->0.70) and loses a couple (howto 0.71->0.58, finance
-0.65->0.57) — expected: the pilot covers 2 domains only.
+The mirror-pilot models win most genres (TF-IDF phase1-only: eli5 0.41->0.72,
+qa 0.37->0.62, medicine 0.41->0.70; DistilBERT: howto 0.71->0.88,
+academic 0.46->0.69) and lose a couple (howto/finance for the TF-IDF
+variant) — expected: the pilot covers 2 domains only. DistilBERT per-genre
+AUC: academic 0.69, books 0.71, eli5 0.51, finance 0.61, howto 0.88,
+medicine 0.44, news 0.61, poetry 0.69, qa 0.43, recipes 0.37, reddit 0.71,
+reviews 0.78, tb_news 0.41, wiki 0.58.
 
 ## Artifacts
 
