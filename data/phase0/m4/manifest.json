@@ -1,0 +1,22 @@
+{
+  "name": "M4 (Multi-generator, Multi-domain, Multi-lingual) - English subset",
+  "source_url": "https://github.com/mbzuai-nlp/M4",
+  "download_url": "https://raw.githubusercontent.com/mbzuai-nlp/M4/main/data/<file>.jsonl",
+  "downloaded": "2026-12-24",
+  "license": "Research-only (see repo README; M4 is released for research use)",
+  "paper": "https://arxiv.org/abs/2305.14902",
+  "files": [
+    "arxiv_chatGPT.jsonl", "arxiv_davinci.jsonl",
+    "reddit_chatGPT.jsonl", "reddit_davinci.jsonl", "reddit_flant5.jsonl",
+    "wikipedia_chatgpt.jsonl", "wikipedia_davinci.jsonl",
+    "wikihow_chatGPT.jsonl", "wikihow_davinci.jsonl", "wikihow_bloomz.jsonl",
+    "peerread_chatgpt.jsonl"
+  ],
+  "total_size": "227 MB",
+  "notes": [
+    "Each line is a parallel pair: human_text (human-written, collected before the dataset's cutoff) and machine_text from the generator named in machine_id.",
+    "English domains used: arxiv, reddit, wikipedia, wikihow, peerread.",
+    "Peerread filename is lowercase 'peerread_chatgpt.jsonl' (case matters when re-downloading).",
+    "Generators covered: chatGPT, davinci (GPT-3), flant5, bloomz."
+  ]
+}

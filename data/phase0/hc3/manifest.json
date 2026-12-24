@@ -1,0 +1,20 @@
+{
+  "name": "HC3 (How Close is ChatGPT to Human Experts)",
+  "source_url": "https://huggingface.co/datasets/Hello-SimpleAI/HC3",
+  "download_url": "https://huggingface.co/datasets/Hello-SimpleAI/HC3/resolve/main/<file>.jsonl",
+  "downloaded": "2026-12-24",
+  "license": "Apache-2.0",
+  "paper": "https://arxiv.org/abs/2301.07597",
+  "files": [
+    "all.jsonl (full copy, unused by the builder)",
+    "reddit_eli5.jsonl", "wiki_csai.jsonl", "finance.jsonl",
+    "medicine.jsonl", "open_qa.jsonl"
+  ],
+  "total_size": "141 MB",
+  "notes": [
+    "Each record: question, human_answers[], chatgpt_answers[].",
+    "Human answers were collected from public Q&A sites before ChatGPT existed (pre-Nov-2022), so the human half is pre-LLM text; exact crawl dates are not published upstream.",
+    "AI half is ChatGPT (GPT-3.5-turbo era) answers to the same questions.",
+    "Genres mapped: reddit_eli5 -> eli5, wiki_csai -> wiki, others kept as finance / medicine / qa."
+  ]
+}

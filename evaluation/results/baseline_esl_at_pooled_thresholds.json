@@ -1,0 +1,133 @@
+{
+  "detector": "baseline-wordchar-tfidf-lr",
+  "eval_set": "data/phase0/eval_sets/esl_human.jsonl",
+  "n": 500,
+  "n_human": 500,
+  "n_ai": 0,
+  "accuracy_at_0_5": 0.998,
+  "ai_f1_at_0_5": 0.0,
+  "roc_auc": null,
+  "confusion_matrix_at_0_5": {
+    "tn": 499,
+    "fp": 1,
+    "fn": 0,
+    "tp": 0
+  },
+  "fixed_fpr": {
+    "0.01": {
+      "threshold": 0.6972573830590413,
+      "global": {
+        "recall": null,
+        "precision": null,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 500,
+        "n": 500
+      },
+      "per_genre": {
+        "esl_student": {
+          "recall": null,
+          "precision": null,
+          "fpr": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 500,
+          "n": 500
+        }
+      },
+      "per_length_bin": {
+        "200-400": {
+          "recall": null,
+          "precision": null,
+          "fpr": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 226,
+          "n": 226
+        },
+        "<200": {
+          "recall": null,
+          "precision": null,
+          "fpr": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 41,
+          "n": 41
+        },
+        ">400": {
+          "recall": null,
+          "precision": null,
+          "fpr": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 233,
+          "n": 233
+        }
+      }
+    },
+    "0.05": {
+      "threshold": 0.544256149797958,
+      "global": {
+        "recall": null,
+        "precision": null,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 500,
+        "n": 500
+      },
+      "per_genre": {
+        "esl_student": {
+          "recall": null,
+          "precision": null,
+          "fpr": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 500,
+          "n": 500
+        }
+      },
+      "per_length_bin": {
+        "200-400": {
+          "recall": null,
+          "precision": null,
+          "fpr": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 226,
+          "n": 226
+        },
+        "<200": {
+          "recall": null,
+          "precision": null,
+          "fpr": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 41,
+          "n": 41
+        },
+        ">400": {
+          "recall": null,
+          "precision": null,
+          "fpr": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 233,
+          "n": 233
+        }
+      }
+    }
+  },
+  "thresholds_source": "frozen"
+}
