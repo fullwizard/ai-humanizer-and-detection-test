@@ -2,3 +2,16 @@
 __pycache__/
 .ipynb_checkpoints/
 .env
+
+# pools ingestion: big raw downloads and full passage files stay out of git
+# (GitHub hard-limits 100 MB/file); manifests, READMEs and small
+# passages.sample.jsonl files ARE committed via the negations below.
+data/pools/**/raw/
+data/pools/**/extracted/
+data/pools/**/passages.jsonl
+data/pools/**/build.log
+data/pools/download*.log
+data/pools/gutenberg_dl*.log
+# local copy of the frozen phase-0 eval sets used only as dedup reference
+# (the real frozen sets live on the phase0-eval-foundation branch)
+data/pools/_dedup_refs/

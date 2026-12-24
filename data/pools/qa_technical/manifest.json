@@ -1,0 +1,34 @@
+{
+  "pool": "qa_technical",
+  "register": "qa_technical",
+  "source": "Stack Exchange official data dumps (Internet Archive item `stackexchange`)",
+  "source_url": "https://archive.org/details/stackexchange",
+  "snapshot_date": "dump downloaded 2026-12-24 (dumps refresh monthly; post-2021 posts filtered out)",
+  "license": "CC BY-SA 4.0 (Stack Exchange posts)",
+  "download_date": "2026-12-24",
+  "date_proof": "Per-post: each kept record carries the post's own CreationDate, and the builder hard-drops anything created after 2021-12-31, so no post-ChatGPT text can enter the pool. Raw dumps do contain recent posts; the date filter is the whole point here.",
+  "pre_llm": true,
+  "n_docs": 32000,
+  "per_site_passages": {
+    "english": 8000,
+    "history": 8000,
+    "philosophy": 8000,
+    "physics": 8000
+  },
+  "passage_target_words": "300-600 (drop tails < 300)",
+  "stats": {
+    "passages": 32000,
+    "bytes": 67656460,
+    "sample_rows": 2432
+  },
+  "dedup": {
+    "policy": "normalized 8-word shingles (Phase-0 approach)",
+    "reference_corpora": [
+      "Combined_Dataset.csv (training corpus)",
+      "phase0-eval-frozen eval sets x15",
+      "within-pool accepted passages"
+    ],
+    "dropped_duplicate_passages": 3296
+  },
+  "builder": "scripts/pools/build_qa_technical.py"
+}
