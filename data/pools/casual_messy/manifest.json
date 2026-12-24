@@ -1,0 +1,28 @@
+{
+  "pool": "casual_messy",
+  "register": "casual_messy",
+  "source": "Reddit via Webis-TLDR-17 (Zenodo 1043504)",
+  "source_url": "https://zenodo.org/records/1043504 (corpus-webis-tldr-17.zip, 3.1 GB)",
+  "snapshot_date": "corpus published 2017 (Zenodo record 1043504); Reddit posts crawled before the ACL 2017 release",
+  "license": "Webis corpus terms (research use; Reddit content under Reddit user licence)",
+  "download_date": "2026-12-24",
+  "date_proof": "Pool-level: Webis-TLDR-17 was crawled and published in 2017 (Volske et al., ACL 2017) \u2014 five years before any LLM \u2014 so no post-2022 content is possible. The corpus carries no per-post creation date, so no per-record date is claimed. NOTE: webis-tldr-2020 (the task's first choice) no longer exists on Zenodo (410 tombstone); TLDR-17 is the available equivalent.",
+  "pre_llm": true,
+  "n_docs": 86992,
+  "passage_target_words": "300-600 (drop tails < 300)",
+  "stats": {
+    "passages": 20000,
+    "bytes": 38689688,
+    "sample_rows": 2572
+  },
+  "dedup": {
+    "policy": "normalized 8-word shingles (Phase-0 approach)",
+    "reference_corpora": [
+      "Combined_Dataset.csv (training corpus)",
+      "phase0-eval-frozen eval sets x15",
+      "within-pool accepted passages"
+    ],
+    "dropped_duplicate_passages": 894
+  },
+  "builder": "scripts/pools/build_casual_messy.py"
+}

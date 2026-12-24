@@ -1,0 +1,28 @@
+{
+  "pool": "web_misc",
+  "register": "web_misc",
+  "source": "C4 en (Common Crawl 2019-04..2020-05)",
+  "source_url": "https://huggingface.co/datasets/allenai/c4 (config `en`)",
+  "snapshot_date": "Common Crawl snapshots 2019-04 through 2020-05",
+  "license": "ODC-BY 1.0 (C4 terms)",
+  "download_date": "2026-12-24",
+  "date_proof": "C4 en is built exclusively from Common Crawl snapshots between April 2019 and May 2020, and each record's `timestamp` field (kept on every passage) is a crawl date in that window \u2014 two years before ChatGPT.",
+  "pre_llm": true,
+  "n_docs": 42731,
+  "passage_target_words": "300-600 (drop tails < 300)",
+  "stats": {
+    "passages": 25000,
+    "bytes": 52986425,
+    "sample_rows": 2376
+  },
+  "dedup": {
+    "policy": "normalized 8-word shingles (Phase-0 approach)",
+    "reference_corpora": [
+      "Combined_Dataset.csv (training corpus)",
+      "phase0-eval-frozen eval sets x15",
+      "within-pool accepted passages"
+    ],
+    "dropped_duplicate_passages": 2830
+  },
+  "builder": "scripts/pools/build_web_misc.py"
+}
