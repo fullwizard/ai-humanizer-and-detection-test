@@ -1,0 +1,17 @@
+{
+  "recipe": "identical to train_phase1_tfidf.py (word 1-2 + char 3-5 TF-IDF, min_df=3, sublinear_tf, union -> LR)",
+  "trained_at": "2026-12-24T20:21:42.824757+00:00",
+  "variants": {
+    "register-combined": {
+      "train_rows": 19599,
+      "train_ai_rows": 12067,
+      "heldout_combined_half": {
+        "accuracy_at_0_5": 0.9084,
+        "ai_f1_at_0_5": 0.9149647233568511,
+        "roc_auc": 0.9852625599999999
+      },
+      "artifact": "models/register_tfidf.joblib",
+      "size_mb": 9.5
+    }
+  }
+}
