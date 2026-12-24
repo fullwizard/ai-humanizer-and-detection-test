@@ -1,0 +1,13 @@
+{
+  "name": "OpenAI GPT-2 Output Dataset (small-117M + WebText)",
+  "source_url": "https://openai.com/gpt-2-output-dataset",
+  "download_url": "https://openaipublic.azureedge.net/gpt-2/output-dataset/v1/<file>",
+  "downloaded": "2026-12-24",
+  "files": ["small-117M.train.jsonl (774 MB)", "webtext.train.jsonl (678 MB)"],
+  "license": "MIT (per OpenAI dataset page)",
+  "notes": [
+    "small-117M.train.jsonl: GPT-2 117M samples, unconditional and conditioned on WebText prompts; classic base-LM AI text.",
+    "webtext.train.jsonl: human WebText side (Reddit-linked pages, pre-2019).",
+    "Used for the register-diverse retraining set; deduped against frozen eval sets."
+  ]
+}

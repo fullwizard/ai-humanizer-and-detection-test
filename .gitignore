@@ -11,6 +11,16 @@ data/phase0/human_pre2022/*.txt
 data/phase0/turingbench/*.zip
 data/phase0/esl/*.csv
 
+# register-robustness: raw re-downloads + local generations stay local
+data/phase0/gpt2out/*
+!data/phase0/gpt2out/manifest.json
+data/phase0/m4/raw/*
+!data/phase0/m4/raw/REBUILD.md
+data/phase0/turingbench/TuringBench/
+data/register/raw/
+models/register_distilbert/
+data/humanized/
+
 # phase-1: raw router generations stay local (slim usage log + dataset.csv +
 # manifest are committed); the DistilBERT artifact dir is too big for git
 data/phase1/raw/
