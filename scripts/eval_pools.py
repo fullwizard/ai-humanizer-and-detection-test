@@ -176,13 +176,37 @@ def main() -> int:
               "fp_1fpr": float((esl.score >= thr1).mean()),
               "fp_5fpr": float((esl.score >= thr5).mean())}
 
+    def rate_at(scores_all, labels_all, thr):
+        """Recall / precision / realized FPR at a fixed threshold."""
+        s = scores_all.to_numpy()
+        y = labels_all.to_numpy()
+        pred = s >= thr
+        tp = int((pred & (y == 1)).sum())
+        fp = int((pred & (y == 0)).sum())
+        fn = int((~pred & (y == 1)).sum())
+        return {"recall": tp / (tp + fn) if tp + fn else None,
+                "precision": tp / (tp + fp) if tp + fp else None,
+                "realized_fpr": fp / max(1, int((y == 0).sum()))}
+
+    r1 = rate_at(pooled.score, pooled.label, thr1)
+    r5 = rate_at(pooled.score, pooled.label, thr5)
+
+    # per-text pooled scores (for offline re-analysis / precision checks)
+    scores_path = out.parent / f"scores_{args.detector}.jsonl"
+    with open(scores_path, "w", encoding="utf-8") as fh:
+        for rid, sc, lb in zip(pooled["id"], pooled["score"], pooled["label"]):
+            fh.write(json.dumps({"id": str(rid), "score": float(sc),
+                                 "label": int(lb)}) + "\n")
+
     report = {
         "detector": args.detector,
         "pooled_auc": pooled_auc,
-        "pooled_recall_1fpr": recall_at_fpr(pooled.score.to_numpy(),
-                                            pooled.label.to_numpy(), thr1),
-        "pooled_recall_5fpr": recall_at_fpr(pooled.score.to_numpy(),
-                                            pooled.label.to_numpy(), thr5),
+        "pooled_recall_1fpr": r1["recall"],
+        "pooled_recall_5fpr": r5["recall"],
+        "pooled_precision_1fpr": r1["precision"],
+        "pooled_precision_5fpr": r5["precision"],
+        "pooled_realized_fpr_1fpr": r1["realized_fpr"],
+        "pooled_realized_fpr_5fpr": r5["realized_fpr"],
         "thresholds": {"1fpr": thr1, "5fpr": thr5},
         "per_genre": per_genre,
         "per_length_bin": per_len,

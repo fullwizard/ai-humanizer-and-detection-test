@@ -28,14 +28,14 @@ def pct(x, nd=2):
 
 def main() -> int:
     lines = []
-    lines.append("| arm | rows | AI/human | wall min | pooled AUC | rec@1% FPR | rec@5% FPR |"
+    lines.append("| arm | rows | AI/human | wall min | pooled AUC | rec@1% FPR | prec@1% | rec@5% FPR | prec@5% |"
                  " base-LM AUC range | chat AUC | ESL FP @1%/5% | humanized P(AI) (AI / human) |")
-    lines.append("|---|---|---|---|---|---|---|---|---|---|---|")
+    lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     for slug, label in ARMS:
         ej = OUT / f"eval_{slug}.json"
         mj = REPO / "models" / f"pools_{slug}" / "training_metadata.json"
         if not ej.exists():
-            lines.append(f"| {label} | — | — | — | *missing* | | | | | | |")
+            lines.append(f"| {label} | — | — | — | *missing* | | | | | | | | |")
             continue
         e = json.loads(ej.read_text())
         m = json.loads(mj.read_text()) if mj.exists() else {}
@@ -47,9 +47,12 @@ def main() -> int:
         esl = e["esl_fp"]
         rows = m.get("train_rows", "?")
         comp = f"{m.get('train_ai', '?')}/{rows - m.get('train_ai', 0)}" if rows != "?" else "?"
+        prec1 = e.get("pooled_precision_1fpr")
+        prec5 = e.get("pooled_precision_5fpr")
         lines.append(
             f"| {label} | {rows} | {comp} | {m.get('wall_minutes', '-')} "
-            f"| {f(e['pooled_auc'])} | {pct(e['pooled_recall_1fpr'])} | {pct(e['pooled_recall_5fpr'])} "
+            f"| {f(e['pooled_auc'])} | {pct(e['pooled_recall_1fpr'])} | {pct(prec1, 1)} "
+            f"| {pct(e['pooled_recall_5fpr'])} | {pct(prec5, 1)} "
             f"| {f(min(base))}–{f(max(base))} | {f(chat)} "
             f"| {pct(esl['fp_1fpr'], 1)} / {pct(esl['fp_5fpr'], 1)} "
             f"| {f(h_ai)} / {f(h_hu)} |")

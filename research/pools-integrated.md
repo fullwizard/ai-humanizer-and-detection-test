@@ -29,13 +29,13 @@ manifests + eval JSONs are committed.
 Generated from the eval JSONs by `scripts/make_pools_report.py` →
 
 <!-- RESULTS_TABLE -->
-<!-- placeholder: replaced by scripts/make_pools_report.py output at commit time -->
-<!-- current table (evals a, b done; b_matched / c pending) -->
+<!-- three-way table (a / b / b_matched done; c training) -->
 
 | arm | rows | AI/human | wall min | pooled AUC | rec@1% FPR | rec@5% FPR | base-LM AUC range | chat AUC | ESL FP @1%/5% | humanized P(AI) (AI / human) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | (a) PR#10 replication control | 19,199 | 11,809/7,390 | 124.8 | 0.926 | 11.41% | 59.00% | 0.841–0.960 | 0.948 | 0.0% / 0.8% | 0.860 / 0.489 |
 | (b) (a) + pools-human | 27,197 | 11,901/15,296 | 181.3 | 0.936 | 7.98% | 64.02% | 0.865–0.959 | 0.956 | 0.0% / 0.6% | 0.832 / 0.345 |
+| (b-matched) size-matched pools-human swap | 19,195 | 11,818/7,377 | 131.6 | 0.927 | 15.56% | 55.53% | 0.849–0.961 | 0.954 | 0.0% / 0.4% | 0.889 / 0.465 |
 
 ## Reading
 
@@ -52,13 +52,21 @@ Generated from the eval JSONs by `scripts/make_pools_report.py` →
   59.0%→64.0%, and the humanized-human mean P(AI) drops 0.489→0.345 (ESL FP
   stays ~0). rec@1% FPR dips (11.4%→8.0%) — the 1%-FPR threshold moved up
   (0.99890→0.99922) as the human tail tightened.
-- **Register diversity specifically:** `train_b_matched` (same size/balance as
-  (a), human side half-swapped for pools-human) isolates the diversity effect
-  from the "more human data" effect. Results pending — see PR for the update.
-- Per-genre rec@5%: qa 0.281→0.453, tb_news 0.524→0.612, wiki 0.271→0.338,
-  poetry 0.289→0.324; only howto drops hard (0.275→0.160). Length bins:
-  <200 words 31.0%→37.7%, >400 23.1%→17.8% (pools passages are 300–600 words;
-  max_len 320 tokens truncates the long tail).
+- **(b-matched) vs (a) — register diversity alone:** at identical size and
+  class balance (only half the human side swapped for pools-human), pooled
+  AUC is flat (0.927 vs 0.926), base-LM range 0.849–0.961 vs 0.841–0.960,
+  rec@1% up (15.56% vs 11.41%), rec@5% down (55.53% vs 59.00%). **So the
+  headline (b) gains come mostly from doubling the human side, not from
+  register diversity per se** — at matched size the 6-register mix is roughly
+  AUC-neutral, trading 5%-FPR recall for 1%-FPR recall. The humanized-human
+  P(AI) tracks human-data volume, not diversity (0.489 → 0.465 matched →
+  0.345 full (b)).
+- Per-genre rec@5%: qa 0.281→0.453 (b), tb_news 0.524→0.612 (b),
+  wiki 0.271→0.338 (b); howto is the one genre that drops hard
+  (0.275 (a) → 0.160 (b) → 0.084 (b-matched)) — pools-human text pulls the
+  5% threshold up on howto's AI side. Length bins: <200 words 31.0%→37.7%
+  (b); >400 words falls 23.1%→17.8% (b) → 10.8% (b-matched) (pools passages
+  are 300–600 words; max_len 320 tokens truncates the long tail).
 
 ## Repro
 
