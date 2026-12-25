@@ -29,13 +29,18 @@ manifests + eval JSONs are committed.
 Generated from the eval JSONs by `scripts/make_pools_report.py` →
 
 <!-- RESULTS_TABLE -->
-<!-- three-way table (a / b / b_matched done; c training) -->
+<!-- final four-way table, generated from eval JSONs by scripts/make_pools_report.py -->
 
-| arm | rows | AI/human | wall min | pooled AUC | rec@1% FPR | rec@5% FPR | base-LM AUC range | chat AUC | ESL FP @1%/5% | humanized P(AI) (AI / human) |
-|---|---|---|---|---|---|---|---|---|---|---|
-| (a) PR#10 replication control | 19,199 | 11,809/7,390 | 124.8 | 0.926 | 11.41% | 59.00% | 0.841–0.960 | 0.948 | 0.0% / 0.8% | 0.860 / 0.489 |
-| (b) (a) + pools-human | 27,197 | 11,901/15,296 | 181.3 | 0.936 | 7.98% | 64.02% | 0.865–0.959 | 0.956 | 0.0% / 0.6% | 0.832 / 0.345 |
-| (b-matched) size-matched pools-human swap | 19,195 | 11,818/7,377 | 131.6 | 0.927 | 15.56% | 55.53% | 0.849–0.961 | 0.954 | 0.0% / 0.4% | 0.889 / 0.465 |
+| arm | rows | AI/human | wall min | pooled AUC | rec@1% FPR | prec@1% | rec@5% FPR | prec@5% | base-LM AUC range | chat AUC | ESL FP @1%/5% | humanized P(AI) (AI / human) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| (a) PR#10 replication control | 19,199 | 11,809/7,390 | 124.8 | 0.926 | 11.41% | 91.9% | 59.00% | 92.1% | 0.841–0.960 | 0.948 | 0.0% / 0.8% | 0.860 / 0.489 |
+| (b) (a) + pools-human | 27,197 | 11,901/15,296 | 181.3 | **0.936** | 7.98% | 88.8% | **64.02%** | 92.7% | **0.865–0.959** | **0.956** | 0.0% / 0.6% | 0.832 / **0.345** |
+| (b-matched) size-matched swap | 19,195 | 11,818/7,377 | 131.6 | 0.927 | **15.56%** | **93.9%** | 55.53% | 91.7% | 0.849–0.961 | 0.954 | 0.0% / **0.4%** | 0.889 / 0.465 |
+| (c) (b) + humanized hard negs | 28,600 | 13,296/15,304 | 191.2 | 0.929 | 6.26% | 86.1% | 56.71% | 91.8% | 0.856–0.970 | 0.949 | 0.0% / 0.2% | **0.970** / 0.564 |
+
+Chat per-generator AUC ranges: (a) 0.888–0.964, (b) 0.910–0.976,
+(b-matched) 0.909–0.973, (c) 0.908–0.972. Base aggregates: 0.897 / 0.916 /
+0.903 / 0.913; chat aggregates: 0.948 / 0.956 / 0.954 / 0.949.
 
 ## Reading
 
@@ -61,12 +66,30 @@ Generated from the eval JSONs by `scripts/make_pools_report.py` →
   AUC-neutral, trading 5%-FPR recall for 1%-FPR recall. The humanized-human
   P(AI) tracks human-data volume, not diversity (0.489 → 0.465 matched →
   0.345 full (b)).
+- **(c) humanized hard negatives hurt overall:** +1.4k multifamily humanized
+  rows move pooled AUC 0.936→0.929, rec@5% 64.0%→56.7%, rec@1% 8.0%→6.3% —
+  but they DO sharpen humanized-AI detection (mean P(AI) 0.832→0.970,
+  flag@5% 0.483→0.845) at the cost of more human-side flags on the
+  humanized probe (0.345→0.564 mean, flag@5% 0.068→0.172). The probe is
+  frozen so the number is honest. Not a good trade at this size; a bigger
+  or more diverse hard-negative pool might behave differently.
 - Per-genre rec@5%: qa 0.281→0.453 (b), tb_news 0.524→0.612 (b),
   wiki 0.271→0.338 (b); howto is the one genre that drops hard
   (0.275 (a) → 0.160 (b) → 0.084 (b-matched)) — pools-human text pulls the
   5% threshold up on howto's AI side. Length bins: <200 words 31.0%→37.7%
   (b); >400 words falls 23.1%→17.8% (b) → 10.8% (b-matched) (pools passages
   are 300–600 words; max_len 320 tokens truncates the long tail).
+
+## Verdict
+
+**Pools-human helped on AUC-class metrics, but the gain is volume, not
+register diversity.** Best arm is (b) (pools-human added on top): pooled AUC
+0.936, rec@5% 64.0%, chat 0.956, humanized-human FP proxy 0.345 — better
+than its own control on all of those, and ESL FP stays ~0. But the
+size-matched control shows register diversity alone is AUC-neutral at this
+scale (+0.001 pooled AUC), trading 5%-FPR recall for 1%-FPR recall. Humanized
+hard negatives (c) hurt the pooled benchmark and should not be folded in at
+1.4k-row scale.
 
 ## Repro
 

@@ -176,6 +176,8 @@ def main() -> int:
               "fp_1fpr": float((esl.score >= thr1).mean()),
               "fp_5fpr": float((esl.score >= thr5).mean())}
 
+    out = Path(args.out or OUT / f"eval_{args.detector}.json")
+
     def rate_at(scores_all, labels_all, thr):
         """Recall / precision / realized FPR at a fixed threshold."""
         s = scores_all.to_numpy()
@@ -217,7 +219,6 @@ def main() -> int:
         "humanized": hum,
         "esl_fp": esl_fp,
     }
-    out = Path(args.out or OUT / f"eval_{args.detector}.json")
     out.parent.mkdir(exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(report, fh, indent=2)
