@@ -1,0 +1,90 @@
+{
+  "seed": 20221231,
+  "shingle_n": 8,
+  "dedup_refs": [
+    "phase0 eval sets (frozen)",
+    "Combined_Dataset.csv",
+    "data/phase1/dataset.csv",
+    "data/register/dataset.csv",
+    "data/multifamily-humanized/dataset.csv"
+  ],
+  "dedup_dropped": {
+    "multifamily_humanized": 559
+  },
+  "pools_fresh_total": 174850,
+  "sets": {
+    "train_a": {
+      "rows": 19599,
+      "ai": 12067,
+      "human": 7532,
+      "by_register": {
+        "base_ai": 5030,
+        "combined": 5000,
+        "human": 4512,
+        "chat_ai": 2550,
+        "phase1": 2507
+      }
+    },
+    "train_b": {
+      "rows": 27597,
+      "ai": 12067,
+      "human": 15530,
+      "by_register": {
+        "base_ai": 5030,
+        "combined": 5000,
+        "human": 4512,
+        "chat_ai": 2550,
+        "phase1": 2507,
+        "literary": 1333,
+        "encyclopedic": 1333,
+        "academic": 1333,
+        "qa_technical": 1333,
+        "casual_messy": 1333,
+        "web_misc": 1333
+      }
+    },
+    "train_c": {
+      "rows": 29000,
+      "ai": 13470,
+      "human": 15530,
+      "by_register": {
+        "base_ai": 5030,
+        "combined": 5000,
+        "human": 4512,
+        "chat_ai": 2550,
+        "phase1": 2507,
+        "humanized_ai": 1403,
+        "literary": 1333,
+        "encyclopedic": 1333,
+        "academic": 1333,
+        "qa_technical": 1333,
+        "casual_messy": 1333,
+        "web_misc": 1333
+      }
+    },
+    "train_b_matched": {
+      "rows": 19595,
+      "ai": 12067,
+      "human": 7528,
+      "by_register": {
+        "base_ai": 5030,
+        "combined": 3730,
+        "chat_ai": 2550,
+        "human": 2270,
+        "phase1": 2253,
+        "literary": 627,
+        "encyclopedic": 627,
+        "academic": 627,
+        "qa_technical": 627,
+        "casual_messy": 627,
+        "web_misc": 627
+      }
+    }
+  },
+  "notes": [
+    "(b) uses the naturally skewed mix (56% human) \u2014 no class balancing,",
+    "so the AI side is byte-identical to (a) and the delta is pure human-side.",
+    "(c) humanized hard negatives come ONLY from multifamily-humanized;",
+    "data/humanized/dataset.csv (the frozen humanized probe) is never trained on."
+  ]
+}

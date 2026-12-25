@@ -1,0 +1,17 @@
+{
+  "name": "RAID (Robust AI Detection) - labeled train split",
+  "source_url": "https://huggingface.co/datasets/liamdugan/raid",
+  "download_url": "https://huggingface.co/datasets/liamdugan/raid/resolve/main/train.csv",
+  "downloaded": "2026-12-24",
+  "size_bytes": 11779491051,
+  "license": "MIT",
+  "paper": "https://arxiv.org/abs/2405.07940",
+  "notes": [
+    "train.csv is the labeled RAID-train split (11.8 GB on disk, stored under raid/raw/ and NOT committed to git).",
+    "Fields used: model, domain, decoding, repetition_penalty, attack, generation, label.",
+    "Only attack == 'none' (non-adversarial) rows are eligible for eval sets; adversarial paraphrase/attack variants are excluded from the frozen sets.",
+    "RAID-test is unlabeled (leaderboard-held-out), so it cannot be used for local fixed-FPR evaluation and was not downloaded.",
+    "Human docs: model == 'human'. AI models span chatgpt, gpt4, gpt3, gpt2, llama-chat, mistral(-chat), mpt(-chat), cohere(-chat).",
+    "Domains/genres: abstracts, books, news, poetry, recipes, reddit, reviews, wiki."
+  ]
+}

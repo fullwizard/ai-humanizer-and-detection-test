@@ -1,0 +1,51 @@
+{
+  "dataset": "ai-text-detection multi-family humanized half",
+  "date": "2026-12-23",
+  "model": "[FW] DeepSeek 4.1 Flash - Fireworks",
+  "router": "https://router.rewis/v1",
+  "humanizer_skill": "https://github.com/blader/humanizer",
+  "humanizer_skill_local": "data/multifamily-humanized/humanizer_SKILL.md",
+  "generation": {
+    "reasoning_effort": "none",
+    "temperature": 1.0,
+    "max_tokens": 4000,
+    "concurrency": 16
+  },
+  "attempts": 2054,
+  "valid_attempts": 2054,
+  "rows_returned_unchanged": 36,
+  "tokens": {
+    "prompt": 10625467,
+    "completion": 431999,
+    "total": 11057466
+  },
+  "cost_usd_estimate": 3.706,
+  "counts": {
+    "total": 3924,
+    "human": 1962,
+    "humanized": 1962
+  },
+  "by_source": {
+    "0:human:AIGTxt-abstract": 996,
+    "0:human:reddit-writingprompts": 966,
+    "1:claude-sonnet-5:humanized-claude-sonnet-5": 247,
+    "1:deepseek-4.1-flash:humanized-deepseek-4.1-flash": 249,
+    "1:glm-4.6:humanized-glm-4.6": 245,
+    "1:gpt-4o:humanized-gpt-4o": 244,
+    "1:kimi-k3:humanized-kimi-k3": 247,
+    "1:minimax-m3:humanized-minimax-m3": 247,
+    "1:nemotron-3-ultra:humanized-nemotron-3-ultra": 239,
+    "1:qwen-3.8-max:humanized-qwen-3.8-max": 244
+  },
+  "humanized_by_model": {
+    "claude-sonnet-5": 247,
+    "deepseek-4.1-flash": 249,
+    "glm-4.6": 245,
+    "gpt-4o": 244,
+    "kimi-k3": 247,
+    "minimax-m3": 247,
+    "nemotron-3-ultra": 239,
+    "qwen-3.8-max": 244
+  },
+  "method": "human rows kept unchanged from data/multifamily/dataset.csv; each AI row rewritten by the blader/humanizer skill (SKILL.md as the instruction prompt, the AI text as input); humanized rows keep the original model/domain and get source='humanized-<model>'"
+}
