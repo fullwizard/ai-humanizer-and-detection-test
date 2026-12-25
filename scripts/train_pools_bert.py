@@ -52,6 +52,8 @@ def main() -> int:
     ap.add_argument("--epochs", type=int, default=2)
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--lr", type=float, default=2e-5)
+    ap.add_argument("--resume", action="store_true",
+                    help="continue from checkpoint_epoch*.pt in --model-dir if present")
     args = ap.parse_args()
 
     torch.set_num_threads(max(1, torch.get_num_threads()))
@@ -89,6 +91,19 @@ def main() -> int:
                             weight_decay=0.01)
     sched = get_linear_schedule_with_warmup(opt, int(0.1 * steps), steps)
 
+    # epoch-level checkpointing: survives session restarts
+    start_epoch = 0
+    if args.resume:
+        cps = sorted(model_dir.glob("checkpoint_epoch*.pt"))
+        if cps:
+            ck = torch.load(cps[-1], map_location="cpu", weights_only=False)
+            model.load_state_dict(ck["model"])
+            opt.load_state_dict(ck["opt"])
+            sched.load_state_dict(ck["sched"])
+            start_epoch = ck["epoch"]  # number of completed epochs
+            print(f"resumed from {cps[-1].name} (epochs done: {start_epoch})",
+                  flush=True)
+
     def evaluate(loader):
         model.eval()
         probs, ys = [], []
@@ -106,7 +121,7 @@ def main() -> int:
 
     t0 = time.time()
     step = 0
-    for epoch in range(args.epochs):
+    for epoch in range(start_epoch, args.epochs):
         model.train()
         running = 0.0
         for batch in tr_dl:
@@ -126,6 +141,9 @@ def main() -> int:
                       f"({(time.time()-t0)/step:.1f}s/step)", flush=True)
                 running = 0.0
         print(f"epoch {epoch+1} done: {evaluate(va_dl)}", flush=True)
+        torch.save({"model": model.state_dict(), "opt": opt.state_dict(),
+                    "sched": sched.state_dict(), "epoch": epoch + 1},
+                   model_dir / f"checkpoint_epoch{epoch + 1}.pt")
 
     model.save_pretrained(model_dir)
     tok.save_pretrained(model_dir)
@@ -141,6 +159,7 @@ def main() -> int:
         "recipe": "identical to train_register_bert.py / train_phase1_bert.py",
         "trained_at": datetime.now(timezone.utc).isoformat(),
         "wall_minutes": round(wall, 1),
+        "resumed_from_epoch": start_epoch if args.resume else None,
         "artifact": str(model_dir),
     }
     with open(model_dir / "training_metadata.json", "w") as fh:
