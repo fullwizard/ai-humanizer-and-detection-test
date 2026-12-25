@@ -3,6 +3,10 @@
   "pooled_auc": 0.9360897894483117,
   "pooled_recall_1fpr": 0.07976477683956575,
   "pooled_recall_5fpr": 0.6402291917973462,
+  "pooled_precision_1fpr": 0.8875838926174496,
+  "pooled_precision_5fpr": 0.9268718620388562,
+  "pooled_realized_fpr_1fpr": 0.009976176295413936,
+  "pooled_realized_fpr_5fpr": 0.049880881477069684,
   "thresholds": {
     "1fpr": 0.999219536781311,
     "5fpr": 0.9980748891830444
