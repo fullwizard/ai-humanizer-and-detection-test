@@ -2,3 +2,13 @@
 __pycache__/
 .ipynb_checkpoints/
 .env
+
+# ood-family-holdout round: full-passage training CSVs + weights stay local
+models/
+data/pools/
+data/pools_train/train_b*.csv
+data/pools_train/logs/
+data/phase0/
+data/phase1/
+data/register/
+data/deepseek/

@@ -1,0 +1,107 @@
+fixed job set: 250 prompts (sci=125, story=125)
+[claude-sonnet-5] jobs=250 done=0 todo=250 concurrency=16
+  [claude-sonnet-5] 25 done, 16 ok, 9 invalid, 0 err, 0.02M tok
+  [claude-sonnet-5] 50 done, 28 ok, 22 invalid, 0 err, 0.05M tok
+  [claude-sonnet-5] 75 done, 42 ok, 33 invalid, 0 err, 0.07M tok
+  [claude-sonnet-5] 100 done, 59 ok, 41 invalid, 0 err, 0.09M tok
+  [claude-sonnet-5] 125 done, 75 ok, 50 invalid, 0 err, 0.12M tok
+  [claude-sonnet-5] 150 done, 91 ok, 59 invalid, 0 err, 0.14M tok
+  [claude-sonnet-5] 175 done, 104 ok, 71 invalid, 0 err, 0.16M tok
+  [claude-sonnet-5] 200 done, 119 ok, 81 invalid, 0 err, 0.19M tok
+  [claude-sonnet-5] 225 done, 134 ok, 91 invalid, 0 err, 0.21M tok
+  [claude-sonnet-5] 250 done, 148 ok, 102 invalid, 0 err, 0.23M tok
+[claude-sonnet-5] DONE 250 in 102s, ok=148 invalid=102 err=0 tokens=0.23M
+[gpt-4o] jobs=250 done=0 todo=250 concurrency=16
+  [gpt-4o] 25 done, 18 ok, 7 invalid, 0 err, 0.06M tok
+  [gpt-4o] 50 done, 32 ok, 18 invalid, 0 err, 0.13M tok
+  [gpt-4o] 75 done, 46 ok, 29 invalid, 0 err, 0.19M tok
+  [gpt-4o] 100 done, 62 ok, 38 invalid, 0 err, 0.26M tok
+  [gpt-4o] 125 done, 76 ok, 49 invalid, 0 err, 0.32M tok
+  [gpt-4o] 150 done, 94 ok, 56 invalid, 0 err, 0.39M tok
+  [gpt-4o] 175 done, 105 ok, 70 invalid, 0 err, 0.45M tok
+  [gpt-4o] 200 done, 120 ok, 80 invalid, 0 err, 0.51M tok
+  [gpt-4o] 225 done, 136 ok, 89 invalid, 0 err, 0.58M tok
+  [gpt-4o] 250 done, 149 ok, 101 invalid, 0 err, 0.64M tok
+[gpt-4o] DONE 250 in 47s, ok=149 invalid=101 err=0 tokens=0.64M
+[glm-4.6] jobs=250 done=0 todo=250 concurrency=16
+  [glm-4.6] 25 done, 14 ok, 11 invalid, 0 err, 0.04M tok
+  [glm-4.6] 50 done, 29 ok, 21 invalid, 0 err, 0.07M tok
+  [glm-4.6] 75 done, 41 ok, 34 invalid, 0 err, 0.10M tok
+  [glm-4.6] 100 done, 60 ok, 40 invalid, 0 err, 0.14M tok
+  [glm-4.6] 125 done, 76 ok, 49 invalid, 0 err, 0.18M tok
+  [glm-4.6] 150 done, 90 ok, 60 invalid, 0 err, 0.21M tok
+  [glm-4.6] 175 done, 103 ok, 72 invalid, 0 err, 0.25M tok
+  [glm-4.6] 200 done, 116 ok, 84 invalid, 0 err, 0.28M tok
+  [glm-4.6] 225 done, 130 ok, 95 invalid, 0 err, 0.31M tok
+  [glm-4.6] 250 done, 145 ok, 105 invalid, 0 err, 0.36M tok
+[glm-4.6] DONE 250 in 271s, ok=145 invalid=105 err=0 tokens=0.36M
+[qwen-3.8-max] jobs=250 done=0 todo=250 concurrency=16
+  [qwen-3.8-max] 25 done, 21 ok, 4 invalid, 0 err, 0.02M tok
+  [qwen-3.8-max] 50 done, 35 ok, 15 invalid, 0 err, 0.04M tok
+  [qwen-3.8-max] 75 done, 49 ok, 26 invalid, 0 err, 0.07M tok
+  [qwen-3.8-max] 100 done, 67 ok, 33 invalid, 0 err, 0.11M tok
+  [qwen-3.8-max] 125 done, 84 ok, 41 invalid, 0 err, 0.15M tok
+  [qwen-3.8-max] 150 done, 104 ok, 46 invalid, 0 err, 0.20M tok
+  [qwen-3.8-max] 175 done, 120 ok, 55 invalid, 0 err, 0.24M tok
+  [qwen-3.8-max] 200 done, 132 ok, 68 invalid, 0 err, 0.28M tok
+  [qwen-3.8-max] 225 done, 152 ok, 73 invalid, 0 err, 0.32M tok
+  [qwen-3.8-max] 250 done, 168 ok, 82 invalid, 0 err, 0.37M tok
+[qwen-3.8-max] DONE 250 in 118s, ok=168 invalid=82 err=0 tokens=0.37M
+[kimi-k3] jobs=250 done=0 todo=250 concurrency=16
+  [kimi-k3] 25 done, 23 ok, 2 invalid, 0 err, 0.01M tok
+  [kimi-k3] 50 done, 46 ok, 4 invalid, 0 err, 0.03M tok
+  [kimi-k3] 75 done, 66 ok, 9 invalid, 0 err, 0.04M tok
+  [kimi-k3] 100 done, 85 ok, 15 invalid, 0 err, 0.06M tok
+  [kimi-k3] 125 done, 108 ok, 17 invalid, 0 err, 0.07M tok
+  [kimi-k3] 150 done, 128 ok, 22 invalid, 0 err, 0.09M tok
+  [kimi-k3] 175 done, 148 ok, 27 invalid, 0 err, 0.10M tok
+  [kimi-k3] 200 done, 171 ok, 29 invalid, 0 err, 0.12M tok
+  [kimi-k3] 225 done, 190 ok, 35 invalid, 0 err, 0.13M tok
+  [kimi-k3] 250 done, 207 ok, 43 invalid, 0 err, 0.15M tok
+[kimi-k3] DONE 250 in 66s, ok=207 invalid=43 err=0 tokens=0.15M
+[minimax-m3] jobs=250 done=0 todo=250 concurrency=16
+  [minimax-m3] 25 done, 22 ok, 3 invalid, 0 err, 0.02M tok
+  [minimax-m3] 50 done, 42 ok, 8 invalid, 0 err, 0.03M tok
+  [minimax-m3] 75 done, 61 ok, 14 invalid, 0 err, 0.05M tok
+  [minimax-m3] 100 done, 82 ok, 18 invalid, 0 err, 0.07M tok
+  [minimax-m3] 125 done, 105 ok, 20 invalid, 0 err, 0.08M tok
+  [minimax-m3] 150 done, 127 ok, 23 invalid, 0 err, 0.10M tok
+  [minimax-m3] 175 done, 148 ok, 27 invalid, 0 err, 0.12M tok
+  [minimax-m3] 200 done, 169 ok, 31 invalid, 0 err, 0.13M tok
+  [minimax-m3] 225 done, 190 ok, 35 invalid, 0 err, 0.15M tok
+  [minimax-m3] 250 done, 210 ok, 40 invalid, 0 err, 0.17M tok
+[minimax-m3] DONE 250 in 43s, ok=210 invalid=40 err=0 tokens=0.17M
+[nemotron-3-ultra] jobs=250 done=0 todo=250 concurrency=16
+  [nemotron-3-ultra] 25 done, 22 ok, 3 invalid, 0 err, 0.01M tok
+  [nemotron-3-ultra] 50 done, 41 ok, 9 invalid, 0 err, 0.03M tok
+  [nemotron-3-ultra] 75 done, 62 ok, 13 invalid, 0 err, 0.04M tok
+  [nemotron-3-ultra] 100 done, 81 ok, 19 invalid, 0 err, 0.06M tok
+  [nemotron-3-ultra] 125 done, 100 ok, 25 invalid, 0 err, 0.07M tok
+  [nemotron-3-ultra] 150 done, 123 ok, 27 invalid, 0 err, 0.09M tok
+  [nemotron-3-ultra] 175 done, 141 ok, 34 invalid, 0 err, 0.10M tok
+  [nemotron-3-ultra] 200 done, 163 ok, 37 invalid, 0 err, 0.11M tok
+  [nemotron-3-ultra] 225 done, 184 ok, 41 invalid, 0 err, 0.13M tok
+  [nemotron-3-ultra] 250 done, 201 ok, 49 invalid, 0 err, 0.14M tok
+[nemotron-3-ultra] DONE 250 in 38s, ok=201 invalid=49 err=0 tokens=0.14M
+[deepseek-4.1-flash] jobs=250 done=0 todo=250 concurrency=16
+  [deepseek-4.1-flash] 25 done, 25 ok, 0 invalid, 0 err, 0.01M tok
+  [deepseek-4.1-flash] 50 done, 50 ok, 0 invalid, 0 err, 0.03M tok
+  [deepseek-4.1-flash] 75 done, 75 ok, 0 invalid, 0 err, 0.04M tok
+  [deepseek-4.1-flash] 100 done, 100 ok, 0 invalid, 0 err, 0.05M tok
+  [deepseek-4.1-flash] 125 done, 125 ok, 0 invalid, 0 err, 0.07M tok
+  [deepseek-4.1-flash] 150 done, 150 ok, 0 invalid, 0 err, 0.08M tok
+  [deepseek-4.1-flash] 175 done, 174 ok, 1 invalid, 0 err, 0.09M tok
+  [deepseek-4.1-flash] 200 done, 199 ok, 1 invalid, 0 err, 0.11M tok
+  [deepseek-4.1-flash] 225 done, 224 ok, 1 invalid, 0 err, 0.12M tok
+  [deepseek-4.1-flash] 250 done, 247 ok, 3 invalid, 0 err, 0.13M tok
+[deepseek-4.1-flash] DONE 250 in 52s, ok=247 invalid=3 err=0 tokens=0.13M
+
+=== SUMMARY ===
+claude-sonnet-5      ok= 148 invalid=102 err=  0 tok=0.23M
+gpt-4o               ok= 149 invalid=101 err=  0 tok=0.64M
+glm-4.6              ok= 145 invalid=105 err=  0 tok=0.36M
+qwen-3.8-max         ok= 168 invalid= 82 err=  0 tok=0.37M
+kimi-k3              ok= 207 invalid= 43 err=  0 tok=0.15M
+minimax-m3           ok= 210 invalid= 40 err=  0 tok=0.17M
+nemotron-3-ultra     ok= 201 invalid= 49 err=  0 tok=0.14M
+deepseek-4.1-flash   ok= 247 invalid=  3 err=  0 tok=0.13M
