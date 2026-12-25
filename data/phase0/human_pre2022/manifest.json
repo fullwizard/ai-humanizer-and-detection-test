@@ -1,0 +1,21 @@
+{
+  "name": "Human-only pre-LLM corpora (Gutenberg classics)",
+  "downloaded": "2026-12-24",
+  "license": "Project Gutenberg texts are public domain in the USA",
+  "files": [
+    "gutenberg_pg1342.txt (Pride and Prejudice, Austen, 1813)",
+    "gutenberg_pg84.txt (Frankenstein, Shelley, 1818)",
+    "gutenberg_pg1661.txt (The Adventures of Sherlock Holmes, Doyle, 1892)",
+    "gutenberg_pg2701.txt (Moby Dick, Melville, 1851)",
+    "gutenberg_pg1400.txt (Great Expectations, Dickens, 1861)",
+    "gutenberg_pg2600.txt (War and Peace, Tolstoy, 1869, English translation)"
+  ],
+  "total_size": "7.2 MB",
+  "download_url_template": "https://www.gutenberg.org/cache/epub/<id>/pg<id>.txt",
+  "notes": [
+    "All six books predate 1930, far pre-2022.",
+    "Gutenberg boilerplate (*** START OF / END OF ***) is stripped before chunking into ~300-word docs for the books genre.",
+    "Wikipedia <=2021 and ELI5 human text are covered through the other sources: M4 wikipedia (human side, crawled pre-2022 per M4), HC3 wiki_csai (pre-ChatGPT StackExchange answers), HC3 reddit_eli5 (pre-ChatGPT ELI5 answers) and RAID's human split (archive-based wiki/reddit/news domains).",
+    "A dedicated Wikipedia-2021 dump was NOT downloaded: the current wikimedia/wikipedia HF snapshot is post-2022 text and would violate the pre-2022 preference; using the pre-2022-crawled M4/HC3/RAID human wiki text instead."
+  ]
+}

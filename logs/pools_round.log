@@ -1,0 +1,9 @@
+=== [2026-12-24T23:51:03+00:00] train a from data/pools_train/train_a.csv ===
+=== [2026-12-25T01:55:57+00:00] train a rc=0 ===
+=== [2026-12-25T01:55:57+00:00] eval a ===
+=== [2026-12-25T02:13:55+00:00] eval a rc=0 ===
+=== [2026-12-25T02:13:55+00:00] train b from data/pools_train/train_b.csv ===
+=== [2026-12-25T05:15:18+00:00] train b rc=0 ===
+=== [2026-12-25T05:15:18+00:00] eval b ===
+=== [2026-12-25T05:34:18+00:00] eval b rc=0 ===
+=== [2026-12-25T05:34:18+00:00] train b_matched from data/pools_train/train_b_matched.csv ===

@@ -2,3 +2,13 @@
 __pycache__/
 .ipynb_checkpoints/
 .env
+
+# pools-integrated: full passage files + trained transformer weights stay local
+data/pools/**/raw/
+data/pools/**/extracted/
+data/pools/**/passages.jsonl
+data/pools/**/build.log
+models/pools_*/
+data/pools_train/raw_scores/
+data/pools_train/train_*.csv
+data/pools_train/logs/

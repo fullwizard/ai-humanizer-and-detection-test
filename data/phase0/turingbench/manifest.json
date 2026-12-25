@@ -1,0 +1,14 @@
+{
+  "name": "TuringBench V1",
+  "source_url": "https://huggingface.co/datasets/turingbench/TuringBench",
+  "download_url": "https://huggingface.co/datasets/turingbench/TuringBench/resolve/main/TuringBench.zip",
+  "downloaded": "2026-12-24",
+  "size_bytes": 239282873,
+  "license": "Apache-2.0",
+  "paper": "https://arxiv.org/abs/2210.13456",
+  "notes": [
+    "Official TuringBench V1 benchmark: 200 author classes (human + 199 generators), ~10k short news/article texts each, packaged as a zip of per-class txt folders.",
+    "The GitHub org's copy lives behind Google Drive links; this HF mirror is the openly fetchable one (not gated).",
+    "The builder samples the human class plus classic generators (GPT / GPT-2 / GPT-3 family folders present in the zip) into the tb_news genre, capped per class."
+  ]
+}

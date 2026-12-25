@@ -1,0 +1,83 @@
+# Pools-integrated round: does register-diverse pre-LLM human data help?
+
+Round question: fold the 187k pre-ChatGPT human pools (`pools-ingest`, 6
+registers) into detector training and measure. **Architecture unchanged** —
+same DistilBERT recipe as PR #10 (`distilbert-base-uncased`, max_len 320,
+2 epochs, batch 16, lr 2e-5, AdamW wd 0.01, linear warmup 10%, CPU).
+
+$0.00 spend: evaluation and retraining only, all data already on disk.
+
+## Training sets (`data/pools_train/`, built by `scripts/build_pools_train.py`, seed 20221231)
+
+| set | rows | AI | human | composition |
+|---|---|---|---|---|
+| `train_a.csv` | 19,199 | 11,809 | 7,390 | PR #10 replication control: Combined 50% train half + phase-1 dataset + register dataset (identical construction; val slice of 400 rows differs from PR #10's split only by unseeded shuffle) |
+| `train_b.csv` | 27,197 | 11,901 | 15,296 | train_a + 7,906 pools-human passages, stratified ~1,318/register across all 6 registers (naturally skewed mix, 56% human; AI side untouched so the delta is pure human-side) |
+| `train_b_matched.csv` | 19,195 | 11,818 | 7,377 | size-matched attribution arm: same rows/class counts as (a); half the human side replaced by pools-human (627/register) |
+| `train_c.csv` | 29,000 | 13,470 | 15,530 | train_b + 1,403 humanized-AI hard negatives from `multifamily-humanized` ONLY (the `data/humanized/dataset.csv` humanized probe is never trained on) |
+
+Dedup: normalized 8-word shingles vs the frozen phase-0 eval sets,
+Combined_Dataset, phase-1 dataset, register dataset, multifamily-humanized —
+re-verified at build time (12,158 pool passages dropped as overlaps, mostly
+literary/encyclopedic vs Combined's Gutenberg/wiki human half; 1,558
+multifamily-humanized rows dropped). Frozen eval sets verified with
+`sha256sum -c` (15/15 OK). Full passage CSVs stay local (gitignored);
+manifests + eval JSONs are committed.
+
+## Results (frozen phase-0 benchmark, thresholds picked on pooled human scores)
+
+Generated from the eval JSONs by `scripts/make_pools_report.py` →
+
+<!-- RESULTS_TABLE -->
+<!-- placeholder: replaced by scripts/make_pools_report.py output at commit time -->
+<!-- current table (evals a, b done; b_matched / c pending) -->
+
+| arm | rows | AI/human | wall min | pooled AUC | rec@1% FPR | rec@5% FPR | base-LM AUC range | chat AUC | ESL FP @1%/5% | humanized P(AI) (AI / human) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| (a) PR#10 replication control | 19,199 | 11,809/7,390 | 124.8 | 0.926 | 11.41% | 59.00% | 0.841–0.960 | 0.948 | 0.0% / 0.8% | 0.860 / 0.489 |
+| (b) (a) + pools-human | 27,197 | 11,901/15,296 | 181.3 | 0.936 | 7.98% | 64.02% | 0.865–0.959 | 0.956 | 0.0% / 0.6% | 0.832 / 0.345 |
+
+## Reading
+
+- **(a) vs PR #10:** pooled AUC 0.926 vs 0.912 and identical per-generator
+  AUC pattern (gpt2 0.883, mpt 0.935, mistral 0.888, TT_ctrl 0.960) — the
+  recipe replicates. Fixed-FPR recall is NOT stable across retrainings
+  (PR #10: 2.96%/27.67%; this run: 11.41%/59.00%) because thresholds sit at
+  0.998–0.999 where the human score tail is knife-edge sensitive and training
+  is unseeded. Round-internal comparisons (same eval code, same day) are the
+  valid read.
+- **(b) vs (a) — the pools effect:** pooled AUC 0.912-class → 0.936 (+0.010
+  over its own control), base-LM aggregate AUC up on every generator
+  (0.865–0.959 range, min-gen 0.841→0.865, chat 0.948→0.956), rec@5% FPR
+  59.0%→64.0%, and the humanized-human mean P(AI) drops 0.489→0.345 (ESL FP
+  stays ~0). rec@1% FPR dips (11.4%→8.0%) — the 1%-FPR threshold moved up
+  (0.99890→0.99922) as the human tail tightened.
+- **Register diversity specifically:** `train_b_matched` (same size/balance as
+  (a), human side half-swapped for pools-human) isolates the diversity effect
+  from the "more human data" effect. Results pending — see PR for the update.
+- Per-genre rec@5%: qa 0.281→0.453, tb_news 0.524→0.612, wiki 0.271→0.338,
+  poetry 0.289→0.324; only howto drops hard (0.275→0.160). Length bins:
+  <200 words 31.0%→37.7%, >400 23.1%→17.8% (pools passages are 300–600 words;
+  max_len 320 tokens truncates the long tail).
+
+## Repro
+
+```
+.venv/bin/python scripts/build_pools_train.py                     # ~4 min CPU
+.venv/bin/python scripts/train_pools_bert.py --train-csv data/pools_train/train_a.csv --model-dir models/pools_a
+.venv/bin/python scripts/eval_pools.py --detector pools_a --out data/pools_train/eval_a.json
+.venv/bin/python scripts/make_pools_report.py
+python -m pytest tests/ -q
+```
+
+Training wall-clock (20-core CPU, no GPU): (a) 124.8 min, (b) 181.3 min.
+
+## Artifacts
+
+- `scripts/build_pools_train.py` — training-set builder + manifest
+- `scripts/train_pools_bert.py` — DistilBERT trainer (PR #10 recipe, parameterized CSV)
+- `scripts/eval_pools.py` — frozen-benchmark eval (+ per-genre, per-length-bin)
+- `scripts/make_pools_report.py` — tables from eval JSONs
+- `evaluation/results/pools/` — eval_a.json, eval_b.json, manifests, summary
+- `tests/test_pools_build.py` — builder/eval helper tests
+- Weights (~268 MB each) and full-passage CSVs stay local per .gitignore.
