@@ -1,0 +1,136 @@
+{
+ "detector": "tfidf_baseline",
+ "n_human": 500,
+ "pooled": {
+  "recall_100fpr": 0.16546762589928057,
+  "precision_100fpr": 0.9324324324324325,
+  "realized_fpr_100fpr": 0.01,
+  "thr_100fpr": 0.4458996162158893,
+  "recall_500fpr": 0.407673860911271,
+  "precision_500fpr": 0.8717948717948718,
+  "realized_fpr_500fpr": 0.05,
+  "thr_500fpr": 0.34945653561242196,
+  "auc": 0.8728249400479616,
+  "mean_p_ai_ai": 0.3298499160390193,
+  "mean_p_ai_human": 0.15226568286802294
+ },
+ "per_model": {
+  "gemini-3.5-flash": {
+   "recall_100fpr": 0.35,
+   "precision_100fpr": 0.5833333333333334,
+   "realized_fpr_100fpr": 0.01,
+   "thr_100fpr": 0.4458996162158893,
+   "recall_500fpr": 0.55,
+   "precision_500fpr": 0.3055555555555556,
+   "realized_fpr_500fpr": 0.05,
+   "thr_500fpr": 0.34945653561242196,
+   "n": 20,
+   "auc": 0.9264000000000001,
+   "mean_p_ai": 0.38652665684518384
+  },
+  "gemini-3.5-flash-lite": {
+   "recall_100fpr": 0.1561712846347607,
+   "precision_100fpr": 0.9253731343283582,
+   "realized_fpr_100fpr": 0.01,
+   "thr_100fpr": 0.4458996162158893,
+   "recall_500fpr": 0.4005037783375315,
+   "precision_500fpr": 0.8641304347826086,
+   "realized_fpr_500fpr": 0.05,
+   "thr_500fpr": 0.34945653561242196,
+   "n": 397,
+   "auc": 0.8701259445843829,
+   "mean_p_ai": 0.326994664613016
+  }
+ },
+ "per_model_register": {
+  "gemini-3.5-flash/casual": {
+   "recall_100fpr": 0.3333333333333333,
+   "precision_100fpr": 0.375,
+   "realized_fpr_100fpr": 0.01,
+   "thr_100fpr": 0.4458996162158893,
+   "recall_500fpr": 0.3333333333333333,
+   "precision_500fpr": 0.10714285714285714,
+   "realized_fpr_500fpr": 0.05,
+   "thr_500fpr": 0.34945653561242196,
+   "n": 9,
+   "auc": 0.8820000000000001,
+   "mean_p_ai": 0.33968227127290074
+  },
+  "gemini-3.5-flash/essay": {
+   "recall_100fpr": 0.36363636363636365,
+   "precision_100fpr": 0.4444444444444444,
+   "realized_fpr_100fpr": 0.01,
+   "thr_100fpr": 0.4458996162158893,
+   "recall_500fpr": 0.7272727272727273,
+   "precision_500fpr": 0.24242424242424243,
+   "realized_fpr_500fpr": 0.05,
+   "thr_500fpr": 0.34945653561242196,
+   "n": 11,
+   "auc": 0.9627272727272728,
+   "mean_p_ai": 0.4248538814043247
+  },
+  "gemini-3.5-flash-lite/casual": {
+   "recall_100fpr": 0.06878306878306878,
+   "precision_100fpr": 0.7222222222222222,
+   "realized_fpr_100fpr": 0.01,
+   "thr_100fpr": 0.4458996162158893,
+   "recall_500fpr": 0.25925925925925924,
+   "precision_500fpr": 0.6621621621621622,
+   "realized_fpr_500fpr": 0.05,
+   "thr_500fpr": 0.34945653561242196,
+   "n": 189,
+   "auc": 0.8173015873015873,
+   "mean_p_ai": 0.2807559797714037
+  },
+  "gemini-3.5-flash-lite/essay": {
+   "recall_100fpr": 0.23557692307692307,
+   "precision_100fpr": 0.9074074074074074,
+   "realized_fpr_100fpr": 0.01,
+   "thr_100fpr": 0.4458996162158893,
+   "recall_500fpr": 0.5288461538461539,
+   "precision_500fpr": 0.8148148148148148,
+   "realized_fpr_500fpr": 0.05,
+   "thr_500fpr": 0.34945653561242196,
+   "n": 208,
+   "auc": 0.918125,
+   "mean_p_ai": 0.3690096234354426
+  }
+ },
+ "evasion_examples": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "domain": "casual",
+   "p_ai": 0.0936376666597768,
+   "source": "casual-0387",
+   "text": "So me and my buddy decided to catch that double feature last night downtown without really reading up on it first, and man, what a wild ride. If you go in thinking it is some Oscar-bait drama you are gonna lose your mind, but if you are down for three solid hours of fake blood, melting skin, and completely unhinged storylines, it is honestly a blast. The first half is this crazy car chase thriller that moves at a million miles an hour, and then the second part is just pure revenge madness. There is zero deep meaning here, nobody is learning a lesson, and half the time you are covering your eyes while laughing out loud because it is just so absurdly over the top. The fake trailers they put in between were almost worth the price of admission by themselves, especially the holiday one with the serial killer. My only real complaint is that the dialogue in the middle of the second segment gets kind of exhausting and goes on way too long before the actual carnage starts, but when the climax hits it is so satisfying you almost forget the drag. People in the theater were cheering and yelling at the screen by the time the credits rolled. You definitely need a strong stomach for this kind of stuff, and I probably would not recommend it for a first date, but if you want to turn your brain off and watch stuff blow up with a bucket of popcorn, it is totally worth your time. Just do not eat right before you go."
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "domain": "essay",
+   "p_ai": 0.09786155288844876,
+   "source": "essay-0280",
+   "text": "Over the past ten years, online social platforms have experienced a massive surge in popularity, fundamentally transforming how individuals communicate and consume information. With widespread internet connectivity and advanced web technologies, millions of users now turn to networks like Facebook, X, and LinkedIn not just for social connection, but as primary sources for breaking news, global events, and peer opinions. This widespread dependence has resulted in an unprecedented explosion of digital information, characterized by staggering volume, constant daily fluctuations, and a high proportion of irrelevant content. Because human review cannot possibly keep pace with such immense and shifting streams of data, automated computational solutions have become strictly necessary.\n\nTo make sense of this digital chaos, researchers rely heavily on data mining, a specialized field that extracts hidden patterns, recurring trends, and valuable insights from large digital repositories. By combining methodologies from machine learning, statistical forecasting, and information retrieval, data mining follows a rigorous pipeline that involves cleaning raw inputs, running advanced analytical algorithms, and interpreting the resulting outputs. \n\nReviewing the evolution of this field reveals a fascinating trajectory, moving from early, rudimentary algorithms to today's sophisticated predictive models\u2014such as the newly developed TRCM framework. Ultimately, tracking these computational tools across different eras allows us to better understand not only the history of digital analysis, but also the sophisticated machinery working behind the scenes to decode human behavior in the modern digital age."
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "domain": "casual",
+   "p_ai": 0.09788346956181943,
+   "source": "casual-0393",
+   "text": "went to see that new butler and heigl flick last night with the hubby and honestly we laughed our heads off. i was kinda worried it was gonna be one of those super cheesy chick flicks he hates, but it is definitely not that. it gets pretty wild right out of the gate and stays super fast so you never get bored. fair warning though, it is definitely r-rated and some of the jokes made me do a double take cause they are totally filthy, but it totally works for a movie about guys and girls trying to figure each other out. it was so refreshing to see the 300 guy doing comedy because he is actually hilarious and his deadpan delivery against her straight-laced vibe is gold. she is just so good at this stuff naturally. the whole theater was cracking up the entire time, like people were literally howling at some parts. it is nice to find a date night movie that appeals to both sides instead of just one person suffering through it for the other. definitely leave the kids at home for this one, but grab a bucket of popcorn and go check it out if you want a really fun night out where you can just check your brain at the door and giggle."
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "domain": "casual",
+   "p_ai": 0.09897969313061791,
+   "source": "casual-0413",
+   "text": "You know how it is when you dive into a brand new game and spend an embarrassing amount of time in the character creator? I do it every single time. My absolute mission is always to make my digital self look as close to my real-life counterpart as humanly possible. It\u2019s just way more immersive that way. But man, I hit a total brick wall with this lately, and it\u2019s honestly driving me a little crazy. \n\nMy hair in real life has a very specific kind of vibe \u2014 kind of a messy, wavy medium length that has a mind of its own. But when I flip through the styling options in the virtual mirror, it's like stepping into a time warp from the nineties or staring at a stiff plastic helmet. None of the choices even remotely capture the texture or flow. I ended up with this weird, spiky faux-hawk thing just because it was the least offensive option, but every time I look down at my hands and catch a glimpse of my reflection, I feel like I'm playing dress-up as a totally different human being. \n\nLook, I get it. In the grand scheme of gaming bugs, server crashes, and gameplay balancing, hair options are totally trivial. It\u2019s not breaking the game by any means. But personalization is half the fun of hanging out in these digital spaces. When you're trying to socialize and hang out with friends, wanting your virtual avatar to actually feel like *you* shouldn't be too much to ask. Just a few more realistic cuts, maybe some natural curls or something with a bit of flow, would go such a long way. Until then, I guess I'll just keep rocking my weird neon spiky hair and pretending it's a bold fashion statement."
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "domain": "casual",
+   "p_ai": 0.10101362511955712,
+   "source": "casual-0099",
+   "text": "So I was having this weird late-night debate with my roommate about those big heavy-sounding philosophy words everyone throws around online, specifically nihilism versus existentialism, and honestly I think people get them totally mixed up. Everybody thinks nihilism is just being a depressed goth who thinks nothing matters and we should all just stay in bed, but historically it was mostly just an insult people threw at ideas they thought were flimsy. Like, if you couldn't prove your moral code came from somewhere solid, your opponents would just yell nihilist at you and call it a day. Philosophers actually break it down into neat little categories like nothing is moral, nothing can be known, or nothing even exists at all, but in practice it's basically just throwing your hands up in the air. Existentialism OTOH is the complete opposite vibe even though they're cousins. That whole thing about existence preceding essence sounds like pretentious academic speak until you realize it just means you're born first and you have to figure out your own point later. You aren't built for a specific job like a screwdriver or a blender, you just show up and you're stuck making your own choices. The heavy part of existentialism is that you can't blame anyone else for who you are. If you pretend you don't have a choice just because it's easier to go along with the crowd, you're living in bad faith, which is basically just fancy-talk for lying to yourself to stay comfortable. So while nihilism says nothing matters, existentialism says everything matters intensely because you're the one on the hook for it."
+  }
+ ]
+}

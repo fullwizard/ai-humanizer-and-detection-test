@@ -1,0 +1,136 @@
+{
+ "detector": "distilbert_pools_b",
+ "n_human": 500,
+ "pooled": {
+  "recall_100fpr": 0.8225419664268585,
+  "precision_100fpr": 0.985632183908046,
+  "realized_fpr_100fpr": 0.01,
+  "thr_100fpr": 0.998264729976654,
+  "recall_500fpr": 0.9640287769784173,
+  "precision_500fpr": 0.9414519906323185,
+  "realized_fpr_500fpr": 0.05,
+  "thr_500fpr": 0.988949179649353,
+  "auc": 0.9893812949640287,
+  "mean_p_ai_ai": 0.987786190175592,
+  "mean_p_ai_human": 0.22309519967820962
+ },
+ "per_model": {
+  "gemini-3.5-flash": {
+   "recall_100fpr": 0.9,
+   "precision_100fpr": 0.782608695652174,
+   "realized_fpr_100fpr": 0.01,
+   "thr_100fpr": 0.998264729976654,
+   "recall_500fpr": 1.0,
+   "precision_500fpr": 0.4444444444444444,
+   "realized_fpr_500fpr": 0.05,
+   "thr_500fpr": 0.988949179649353,
+   "n": 20,
+   "auc": 0.9961,
+   "mean_p_ai": 0.9988405615091324
+  },
+  "gemini-3.5-flash-lite": {
+   "recall_100fpr": 0.818639798488665,
+   "precision_100fpr": 0.9848484848484849,
+   "realized_fpr_100fpr": 0.01,
+   "thr_100fpr": 0.998264729976654,
+   "recall_500fpr": 0.9622166246851386,
+   "precision_500fpr": 0.9385749385749386,
+   "realized_fpr_500fpr": 0.05,
+   "thr_500fpr": 0.988949179649353,
+   "n": 397,
+   "auc": 0.9890428211586902,
+   "mean_p_ai": 0.9872292948943053
+  }
+ },
+ "per_model_register": {
+  "gemini-3.5-flash/casual": {
+   "recall_100fpr": 0.8888888888888888,
+   "precision_100fpr": 0.6153846153846154,
+   "realized_fpr_100fpr": 0.01,
+   "thr_100fpr": 0.998264729976654,
+   "recall_500fpr": 1.0,
+   "precision_500fpr": 0.2647058823529412,
+   "realized_fpr_500fpr": 0.05,
+   "thr_500fpr": 0.988949179649353,
+   "n": 9,
+   "auc": 0.9951111111111111,
+   "mean_p_ai": 0.9986611737145318
+  },
+  "gemini-3.5-flash/essay": {
+   "recall_100fpr": 0.9090909090909091,
+   "precision_100fpr": 0.6666666666666666,
+   "realized_fpr_100fpr": 0.01,
+   "thr_100fpr": 0.998264729976654,
+   "recall_500fpr": 1.0,
+   "precision_500fpr": 0.3055555555555556,
+   "realized_fpr_500fpr": 0.05,
+   "thr_500fpr": 0.988949179649353,
+   "n": 11,
+   "auc": 0.9969090909090909,
+   "mean_p_ai": 0.9989873333410784
+  },
+  "gemini-3.5-flash-lite/casual": {
+   "recall_100fpr": 0.7883597883597884,
+   "precision_100fpr": 0.9675324675324676,
+   "realized_fpr_100fpr": 0.01,
+   "thr_100fpr": 0.998264729976654,
+   "recall_500fpr": 0.9523809523809523,
+   "precision_500fpr": 0.8780487804878049,
+   "realized_fpr_500fpr": 0.05,
+   "thr_500fpr": 0.988949179649353,
+   "n": 189,
+   "auc": 0.9836825396825396,
+   "mean_p_ai": 0.9752681534195309
+  },
+  "gemini-3.5-flash-lite/essay": {
+   "recall_100fpr": 0.8461538461538461,
+   "precision_100fpr": 0.9723756906077348,
+   "realized_fpr_100fpr": 0.01,
+   "thr_100fpr": 0.998264729976654,
+   "recall_500fpr": 0.9711538461538461,
+   "precision_500fpr": 0.8898678414096917,
+   "realized_fpr_500fpr": 0.05,
+   "thr_500fpr": 0.988949179649353,
+   "n": 208,
+   "auc": 0.9939134615384615,
+   "mean_p_ai": 0.9980978320997494
+  }
+ },
+ "evasion_examples": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "domain": "casual",
+   "p_ai": 0.008115346543490887,
+   "source": "casual-0195",
+   "text": "im completely losing my mind over here and honestly dont know what else to do. im thirty and my girlfriend is thirty eight and everybody always said the gap wouldnt matter but it really does because she acts like a teenager. anytime we have a normal disagreement she packs a bag and disappears for hours. and the jealousy is exhausting. i cant even talk to a cashier without getting interrogated later about whether i think shes prettier than my girlfriend. im so sick of tiptoeing around every single word that comes out of my mouth just to avoid a massive blowup over nothing. truth is i havent loved her in months and i tried to pull the plug last week. i called her up to tell her we were done and she immediately pulled the self harm card. said she couldnt live without me and threatened to end it right then and there. so now im essentially being held hostage in my own apartment because im terrified of what she might actually do to herself. im completely drained and i cant live like this anymore. i dont even have the stomach to do it to her face again so im seriously considering messaging her sister on instagram to fill her in and get some backup before i pack my stuff and ghost. its probably a cowardly way to handle it but i am completely out of options and my mental health is in the toilet."
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "domain": "casual",
+   "p_ai": 0.09754018485546112,
+   "source": "casual-0399",
+   "text": "Man my head is spinning right now and I honestly just need to vent. For like a week straight I've been dealing with these crazy dizzy spells out of nowhere. It feels like my brain is floating and my legs turn to jelly and I'm convinced I'm about to pass out on the kitchen floor. Today it hit me while I was just trying to watch TV and I had to lie flat on the couch with a wet paper towel over my eyes. I'm nineteen and I live with my older sister and I actually started crying and yelled for her to come in because I thought I was having a stroke or something. She\u2019s used to me being dramatic so she rolled her eyes at first but then she saw how pale I was and sat on the floor next to me rubbing my back until my breathing slowed down. I've been pounding Gatorade and saltines all afternoon because my brain keeps telling me my blood sugar is tanking or my heart is just gonna stop. Every time I get a weird twitch in my chest I start spiraling and googling symptoms which is obviously the worst possible thing you can do. My chest feels kind of tight right now too and my hands are still clammy. I did try to go for a brisk walk around the block this morning for the first time in months to try and sweat it out or reset or whatever and now I'm kicking myself wondering if I pushed my body too hard. I'm just so sick of feeling like my own body is plotting against me and I'm terrified of ending up in the ER getting poked with needles."
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "domain": "casual",
+   "p_ai": 0.13005904853343964,
+   "source": "casual-0115",
+   "text": "You know, reading what our buddy was saying about old decades got me thinking about how weirdly our memory works when it comes to pop culture history. It is wild how the 1890s and the 1920s get all these romantic, sparkly labels pasted on them by later generations, but then the actual *stuff* we remember from back then is practically non-existent outside of a tiny handful of ghosts. Honestly, outside of old-timey film buffs or history nerds, who is actually quoting a 1920s comedian on a random Tuesday? \n\nThe real dividing line in human memory has got to be the mid-century mass media boom. Once households started getting glowing magic boxes in their living rooms, humanity basically started recording its own diary in permanent ink. The fifties didn't just happen; they were broadcast, merchandised, and fossilized in real-time. That is why James Dean still looks effortlessly cool to teenagers today while a 1890s matinee idol is totally forgotten by everyone except archivists. \n\nIt makes you wonder what our own current era is going to look like to people a hundred years from now. Back in the day, you needed a blockbuster movie or a massive stadium tour to anchor an entire decade in the public consciousness. Now, with the internet chopping everything up into a million micro-trends and niche TikTok aesthetics, it feels like we are drowning in too much history to ever properly remember any of it. Maybe that is the real difference\u2014used to be we remembered decades by the immortal icons who defined them, but nowadays we just remember them by the memes. Anyway, hit me up later and let us grab a coffee, I can rant about this stuff for hours!"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "domain": "casual",
+   "p_ai": 0.3337066173553467,
+   "source": "casual-0187",
+   "text": "Hola a todos. Oigan, estuve pensando en la an\u00e9cdota que acaban de leer sobre los chicharrones y no pude evitar acordarme de cuando \u00e9ramos m\u00e1s chavos y nos mand\u00e1bamos unas comilonas rid\u00edculas sin pensar en las consecuencias. A ver, yo conozco a esta persona desde hace a\u00f1os y cr\u00e9anme que lo del hospital no fue cualquier bromita; de verdad la pas\u00f3 mal, aunque hoy lo cuenta medio risa y medio trauma. Lo gracioso, si se le puede llamar as\u00ed, es que su relaci\u00f3n con la comida siempre ha sido de todo o nada. O sea, \u00bfqui\u00e9n en su sano juicio se encierra a comerse medio kilo de grasa pura a escondidas? Bueno, \u00e9l, claramente.\n\nLo tremendo de este asunto no es solo el susto m\u00e9dico, que s\u00ed estuvo fuerte con la suero-terapia y todo el show, sino c\u00f3mo el cerebro humano es bien traicionero. Le qued\u00f3 un condicionamiento cl\u00e1sico de manual. O sea, el pobre ni siquiera tiene que ver el chicharr\u00f3n; con que alguien abra una bolsa a tres cuadras y ya le empieza a latir la sien como tambor de guerra. \n\nA m\u00ed me da pena porque s\u00ed se nota que le encantan. Salimos a comer y a veces se queda mirando los tacos de carnitas con una cara de tragedia griega que da hasta ternura. Lo peor es que hemos intentado buscarle sustitutos, dizque chicharrones de soya o de harina, pero obvio eso no le llega ni a los talones a la grasa de cerdo crujiente. En fin, moraleja de la historia: no se roben la comida de sus pap\u00e1s y, sobre todo, no le testen sus l\u00edmites al colesterol a los diez a\u00f1os, porque el cuerpo tiene memoria y, al parecer, rencor."
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "domain": "casual",
+   "p_ai": 0.5056524276733398,
+   "source": "casual-0233",
+   "text": "Figuring out what something is actually worth drives me crazy sometimes. Take my buddy Dave, who tried selling his beat-up old hatchback last year. Kelly Blue Book said it was worth maybe five hundred bucks based strictly on its mileage and rusted-out muffler, which is the boring spreadsheet way of looking at it. But Dave priced it at two grand. Why? Because the local college kids were desperate for wheels, used cars were scarce, and if some rival frat got it first, Dave would have had to deal with endless parking lot drama. He wasn't just selling a car; he was selling market dominance in our driveway. \n\nIt reminds me of how the big tech giants throw billions around. Looking at standard balance sheets is simple enough when a company just owns physical gear and steady cash flow. You plug the numbers in, check the assets, and call it a day. But the wild purchases always happen when a buyer gets terrified of what might happen if they *don't* spend the money. They aren't buying spreadsheets; they are buying survival, snapping up shiny tech before a rival does, or wiping out a headache before it grows too big. \n\nWhenever I try to put a price tag on anything slightly complicated, from a used lawnmower to my own time on a freelance gig, I realize how much emotion and strategy factor into it. It is never just about what is sitting right in front of you. It is about what the other guy is going to do with it, and how much it is going to hurt you if they win."
+  }
+ ]
+}
