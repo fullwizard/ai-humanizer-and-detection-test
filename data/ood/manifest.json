@@ -1,0 +1,115 @@
+{
+  "train_b_rows": 27597,
+  "train_b_ai_by_family": {
+    "gpt": 7127,
+    "qwen": 333,
+    "mistral": 723,
+    "glm": 332,
+    "cohere": 763,
+    "llama": 224,
+    "mpt": 776,
+    "claude": 337,
+    "pythia": 632,
+    "deepseek": 321,
+    "moonshot": 328,
+    "flan": 60,
+    "ctrl": 36,
+    "grover": 44,
+    "fair_wmt19": 31
+  },
+  "holdouts": {
+    "glm": {
+      "dropped_ai_rows": 332,
+      "train_rows": 27265,
+      "ai": 11735,
+      "human": 15530,
+      "eval_sets": {
+        "multifamily": {
+          "csv": "data/ood/glm/multifamily.csv",
+          "ai_rows": 245,
+          "human_rows": 2000,
+          "ai_sources": [
+            "glm-4.6-sci",
+            "glm-4.6-story"
+          ],
+          "ai_rows_overlapping_train_b": 1
+        },
+        "multipipeline": {
+          "csv": "data/ood/glm/multipipeline.csv",
+          "ai_rows": 300,
+          "human_rows": 2000,
+          "ai_sources": [
+            "glm46-t10-formal",
+            "glm53f-t10-story"
+          ],
+          "ai_rows_overlapping_train_b": 1
+        }
+      }
+    },
+    "moonshot": {
+      "dropped_ai_rows": 328,
+      "train_rows": 27269,
+      "ai": 11739,
+      "human": 15530,
+      "eval_sets": {
+        "multifamily": {
+          "csv": "data/ood/moonshot/multifamily.csv",
+          "ai_rows": 247,
+          "human_rows": 2000,
+          "ai_sources": [
+            "kimi-k3-sci",
+            "kimi-k3-story"
+          ],
+          "ai_rows_overlapping_train_b": 1
+        },
+        "multipipeline": {
+          "csv": "data/ood/moonshot/multipipeline.csv",
+          "ai_rows": 150,
+          "human_rows": 2000,
+          "ai_sources": [
+            "kimik3-t10-story"
+          ],
+          "ai_rows_overlapping_train_b": 1
+        }
+      }
+    },
+    "deepseek": {
+      "dropped_ai_rows": 321,
+      "train_rows": 27276,
+      "ai": 11746,
+      "human": 15530,
+      "eval_sets": {
+        "multifamily": {
+          "csv": "data/ood/deepseek/multifamily.csv",
+          "ai_rows": 249,
+          "human_rows": 2000,
+          "ai_sources": [
+            "deepseek-4.1-flash-sci",
+            "deepseek-4.1-flash-story"
+          ],
+          "ai_rows_overlapping_train_b": 0
+        },
+        "multipipeline": {
+          "csv": "data/ood/deepseek/multipipeline.csv",
+          "ai_rows": 150,
+          "human_rows": 2000,
+          "ai_sources": [
+            "deepseek41-t12-casual"
+          ],
+          "ai_rows_overlapping_train_b": 1
+        },
+        "deepseek-branch": {
+          "csv": "data/ood/deepseek/deepseek-branch.csv",
+          "ai_rows": 5000,
+          "human_rows": 2000,
+          "ai_sources": [
+            "deepseek-4.1-flash-abstract",
+            "deepseek-4.1-flash-story"
+          ],
+          "ai_rows_overlapping_train_b": 41
+        }
+      }
+    }
+  },
+  "contamination": {}
+}

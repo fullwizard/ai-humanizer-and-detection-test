@@ -1,0 +1,68 @@
+{
+  "detector": "models/ood_holdout_glm",
+  "eval_sets": {
+    "deepseek/deepseek-branch": {
+      "n_ai": 5000,
+      "n_human": 2000,
+      "auc": 0.89539495,
+      "recall_at_1pct_fpr": 0.2482,
+      "recall_at_5pct_fpr": 0.578,
+      "precision_at_1pct_fpr": 0.9841395717684377,
+      "mean_p_ai": 0.9130426989269909
+    },
+    "deepseek/multifamily": {
+      "n_ai": 249,
+      "n_human": 2000,
+      "auc": 0.9036997991967872,
+      "recall_at_1pct_fpr": 0.3293172690763052,
+      "recall_at_5pct_fpr": 0.6465863453815262,
+      "precision_at_1pct_fpr": 0.803921568627451,
+      "mean_p_ai": 0.9154964451552798
+    },
+    "deepseek/multipipeline": {
+      "n_ai": 150,
+      "n_human": 2000,
+      "auc": 0.8896716666666666,
+      "recall_at_1pct_fpr": 0.42,
+      "recall_at_5pct_fpr": 0.6,
+      "precision_at_1pct_fpr": 0.7590361445783133,
+      "mean_p_ai": 0.878018540168802
+    },
+    "glm/multifamily": {
+      "n_ai": 245,
+      "n_human": 2000,
+      "auc": 0.952423469387755,
+      "recall_at_1pct_fpr": 0.6081632653061224,
+      "recall_at_5pct_fpr": 0.7795918367346939,
+      "precision_at_1pct_fpr": 0.8816568047337278,
+      "mean_p_ai": 0.9722745054924138
+    },
+    "glm/multipipeline": {
+      "n_ai": 300,
+      "n_human": 2000,
+      "auc": 0.9301250000000001,
+      "recall_at_1pct_fpr": 0.3433333333333333,
+      "recall_at_5pct_fpr": 0.6566666666666666,
+      "precision_at_1pct_fpr": 0.8373983739837398,
+      "mean_p_ai": 0.9614784696574012
+    },
+    "moonshot/multifamily": {
+      "n_ai": 247,
+      "n_human": 2000,
+      "auc": 0.9431943319838056,
+      "recall_at_1pct_fpr": 0.5101214574898786,
+      "recall_at_5pct_fpr": 0.7651821862348178,
+      "precision_at_1pct_fpr": 0.863013698630137,
+      "mean_p_ai": 0.9577966279412435
+    },
+    "moonshot/multipipeline": {
+      "n_ai": 150,
+      "n_human": 2000,
+      "auc": 0.977935,
+      "recall_at_1pct_fpr": 0.5133333333333333,
+      "recall_at_5pct_fpr": 0.8866666666666667,
+      "precision_at_1pct_fpr": 0.7938144329896907,
+      "mean_p_ai": 0.9957913033167521
+    }
+  }
+}
