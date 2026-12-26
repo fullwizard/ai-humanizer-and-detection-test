@@ -1,0 +1,356 @@
+{
+  "detector": "ood_holdout_deepseek",
+  "pooled_auc": 0.9301751291049372,
+  "pooled_recall_1fpr": 0.06574185765983112,
+  "pooled_recall_5fpr": 0.5824788902291917,
+  "pooled_precision_1fpr": 0.8667992047713717,
+  "pooled_precision_5fpr": 0.9202000952834684,
+  "pooled_realized_fpr_1fpr": 0.009976176295413936,
+  "pooled_realized_fpr_5fpr": 0.049880881477069684,
+  "thresholds": {
+    "1fpr": 0.9993246793746948,
+    "5fpr": 0.9986133575439453
+  },
+  "per_genre": {
+    "academic": {
+      "n": 1000,
+      "recall_1fpr": 0.033,
+      "recall_5fpr": 0.323
+    },
+    "books": {
+      "n": 1000,
+      "recall_1fpr": 0.064,
+      "recall_5fpr": 0.363
+    },
+    "eli5": {
+      "n": 1000,
+      "recall_1fpr": 0.002,
+      "recall_5fpr": 0.356
+    },
+    "finance": {
+      "n": 1000,
+      "recall_1fpr": 0.004,
+      "recall_5fpr": 0.321
+    },
+    "howto": {
+      "n": 1000,
+      "recall_1fpr": 0.002,
+      "recall_5fpr": 0.139
+    },
+    "medicine": {
+      "n": 632,
+      "recall_1fpr": 0.0,
+      "recall_5fpr": 0.17563291139240506
+    },
+    "news": {
+      "n": 1000,
+      "recall_1fpr": 0.043,
+      "recall_5fpr": 0.332
+    },
+    "poetry": {
+      "n": 1000,
+      "recall_1fpr": 0.037,
+      "recall_5fpr": 0.306
+    },
+    "qa": {
+      "n": 716,
+      "recall_1fpr": 0.0,
+      "recall_5fpr": 0.34497206703910616
+    },
+    "recipes": {
+      "n": 1000,
+      "recall_1fpr": 0.079,
+      "recall_5fpr": 0.229
+    },
+    "reddit": {
+      "n": 1000,
+      "recall_1fpr": 0.047,
+      "recall_5fpr": 0.259
+    },
+    "reviews": {
+      "n": 1000,
+      "recall_1fpr": 0.061,
+      "recall_5fpr": 0.338
+    },
+    "tb_news": {
+      "n": 1000,
+      "recall_1fpr": 0.108,
+      "recall_5fpr": 0.609
+    },
+    "wiki": {
+      "n": 1000,
+      "recall_1fpr": 0.023,
+      "recall_5fpr": 0.265
+    }
+  },
+  "per_length_bin": {
+    "<200": {
+      "n": 6169,
+      "recall_1fpr": 0.03015075376884422,
+      "recall_5fpr": 0.35062408818284974
+    },
+    "200-400": {
+      "n": 5466,
+      "recall_1fpr": 0.0508598609586535,
+      "recall_5fpr": 0.3263812660080498
+    },
+    ">400": {
+      "n": 1713,
+      "recall_1fpr": 0.02276707530647986,
+      "recall_5fpr": 0.14652656158785757
+    }
+  },
+  "base_lm_agg": {
+    "n": 2237,
+    "auc": 0.9122455718607649,
+    "recall_1fpr": 0.10460438086723291,
+    "recall_5fpr": 0.4336164506034868
+  },
+  "base_lm_models": [
+    "TT_ctrl",
+    "TT_gpt2_large",
+    "TT_gpt2_xl",
+    "TT_gpt3",
+    "TT_grover_base",
+    "cohere",
+    "gpt2",
+    "gpt3",
+    "mistral",
+    "mpt"
+  ],
+  "chat_agg": {
+    "n": 3637,
+    "auc": 0.9507337890973308,
+    "recall_1fpr": 0.054990376684080286,
+    "recall_5fpr": 0.7217486939785538
+  },
+  "per_generator": {
+    "TT_ctrl": {
+      "n": 100,
+      "mean_p_ai": 0.9863305699825287,
+      "auc": 0.9637619118522931,
+      "recall_1fpr": 0.3,
+      "recall_5fpr": 0.85,
+      "register": "base"
+    },
+    "TT_gpt2_large": {
+      "n": 100,
+      "mean_p_ai": 0.9769015058875083,
+      "auc": 0.9440507742703991,
+      "recall_1fpr": 0.04,
+      "recall_5fpr": 0.62,
+      "register": "base"
+    },
+    "TT_gpt2_xl": {
+      "n": 100,
+      "mean_p_ai": 0.8686249199695886,
+      "auc": 0.8800945503275759,
+      "recall_1fpr": 0.0,
+      "recall_5fpr": 0.24,
+      "register": "base"
+    },
+    "TT_gpt3": {
+      "n": 100,
+      "mean_p_ai": 0.995938246846199,
+      "auc": 0.9485646217986896,
+      "recall_1fpr": 0.03,
+      "recall_5fpr": 0.64,
+      "register": "base"
+    },
+    "TT_grover_base": {
+      "n": 100,
+      "mean_p_ai": 0.998599523305893,
+      "auc": 0.9631491959499703,
+      "recall_1fpr": 0.04,
+      "recall_5fpr": 0.79,
+      "register": "base"
+    },
+    "arxiv_chatGPT": {
+      "n": 39,
+      "mean_p_ai": 0.9988730412263137,
+      "auc": 0.9608798735511065,
+      "recall_1fpr": 0.0,
+      "recall_5fpr": 0.9230769230769231,
+      "register": "other"
+    },
+    "arxiv_davinci": {
+      "n": 39,
+      "mean_p_ai": 0.8957042389501555,
+      "auc": 0.8919820253203219,
+      "recall_1fpr": 0.0,
+      "recall_5fpr": 0.2564102564102564,
+      "register": "other"
+    },
+    "chatgpt": {
+      "n": 1947,
+      "mean_p_ai": 0.9872042894410998,
+      "auc": 0.9492136082052901,
+      "recall_1fpr": 0.008217770929635337,
+      "recall_5fpr": 0.6784797123780174,
+      "register": "chat"
+    },
+    "cohere": {
+      "n": 334,
+      "mean_p_ai": 0.8414826234349491,
+      "auc": 0.8638250598267432,
+      "recall_1fpr": 0.0029940119760479044,
+      "recall_5fpr": 0.2215568862275449,
+      "register": "base"
+    },
+    "cohere-chat": {
+      "n": 331,
+      "mean_p_ai": 0.9139683389497408,
+      "auc": 0.9104791461613065,
+      "recall_1fpr": 0.0030211480362537764,
+      "recall_5fpr": 0.5196374622356495,
+      "register": "chat"
+    },
+    "gpt2": {
+      "n": 364,
+      "mean_p_ai": 0.893008199261353,
+      "auc": 0.8909527600154462,
+      "recall_1fpr": 0.008241758241758242,
+      "recall_5fpr": 0.25,
+      "register": "base"
+    },
+    "gpt3": {
+      "n": 326,
+      "mean_p_ai": 0.9567004012606718,
+      "auc": 0.921980793051663,
+      "recall_1fpr": 0.0,
+      "recall_5fpr": 0.37423312883435583,
+      "register": "base"
+    },
+    "gpt4": {
+      "n": 319,
+      "mean_p_ai": 0.9867276217537381,
+      "auc": 0.9533283638380062,
+      "recall_1fpr": 0.009404388714733543,
+      "recall_5fpr": 0.7648902821316614,
+      "register": "chat"
+    },
+    "llama-chat": {
+      "n": 328,
+      "mean_p_ai": 0.9923625435089556,
+      "auc": 0.9621989351966181,
+      "recall_1fpr": 0.08841463414634146,
+      "recall_5fpr": 0.8262195121951219,
+      "register": "chat"
+    },
+    "mistral": {
+      "n": 357,
+      "mean_p_ai": 0.9061367709348787,
+      "auc": 0.9069659728096122,
+      "recall_1fpr": 0.12324929971988796,
+      "recall_5fpr": 0.47619047619047616,
+      "register": "base"
+    },
+    "mistral-chat": {
+      "n": 356,
+      "mean_p_ai": 0.9873358729515183,
+      "auc": 0.9616754555614297,
+      "recall_1fpr": 0.12078651685393259,
+      "recall_5fpr": 0.8286516853932584,
+      "register": "chat"
+    },
+    "mpt": {
+      "n": 356,
+      "mean_p_ai": 0.9396820759441274,
+      "auc": 0.936950206115197,
+      "recall_1fpr": 0.40730337078651685,
+      "recall_5fpr": 0.5589887640449438,
+      "register": "base"
+    },
+    "mpt-chat": {
+      "n": 356,
+      "mean_p_ai": 0.9908003321105845,
+      "auc": 0.9726456106831917,
+      "recall_1fpr": 0.30337078651685395,
+      "recall_5fpr": 0.9044943820224719,
+      "register": "chat"
+    },
+    "reddit_chatGPT": {
+      "n": 36,
+      "mean_p_ai": 0.9984790881474813,
+      "auc": 0.9517507941234862,
+      "recall_1fpr": 0.0,
+      "recall_5fpr": 0.6944444444444444,
+      "register": "other"
+    },
+    "reddit_davinci": {
+      "n": 36,
+      "mean_p_ai": 0.8758962177348116,
+      "auc": 0.8821057507775791,
+      "recall_1fpr": 0.0,
+      "recall_5fpr": 0.4166666666666667,
+      "register": "other"
+    },
+    "reddit_flant5": {
+      "n": 36,
+      "mean_p_ai": 0.9694308870756585,
+      "auc": 0.9212928495797763,
+      "recall_1fpr": 0.0,
+      "recall_5fpr": 0.19444444444444445,
+      "register": "other"
+    },
+    "wikihow_bloomz": {
+      "n": 1,
+      "mean_p_ai": 0.008649022318422794,
+      "auc": 0.5175699821322215,
+      "recall_1fpr": 0.0,
+      "recall_5fpr": 0.0,
+      "register": "other"
+    },
+    "wikihow_chatGPT": {
+      "n": 250,
+      "mean_p_ai": 0.9495769284423441,
+      "auc": 0.9192829064919595,
+      "recall_1fpr": 0.004,
+      "recall_5fpr": 0.428,
+      "register": "other"
+    },
+    "wikihow_davinci": {
+      "n": 249,
+      "mean_p_ai": 0.7478624634827155,
+      "auc": 0.8096543410090631,
+      "recall_1fpr": 0.004016064257028112,
+      "recall_5fpr": 0.1285140562248996,
+      "register": "other"
+    },
+    "wikipedia_chatgpt": {
+      "n": 36,
+      "mean_p_ai": 0.9528790199094348,
+      "auc": 0.9395969823307524,
+      "recall_1fpr": 0.0,
+      "recall_5fpr": 0.6666666666666666,
+      "register": "other"
+    },
+    "wikipedia_davinci": {
+      "n": 36,
+      "mean_p_ai": 0.9460687147867348,
+      "auc": 0.9220724968565945,
+      "recall_1fpr": 0.0,
+      "recall_5fpr": 0.3333333333333333,
+      "register": "other"
+    }
+  },
+  "humanized": {
+    "0": {
+      "n": 5000,
+      "mean_p_ai": 0.3484488340615993,
+      "flag_1fpr": 0.0056,
+      "flag_5fpr": 0.0594
+    },
+    "1": {
+      "n": 5000,
+      "mean_p_ai": 0.8337384760942077,
+      "flag_1fpr": 0.1202,
+      "flag_5fpr": 0.4878
+    }
+  },
+  "esl_fp": {
+    "n": 500,
+    "fp_1fpr": 0.0,
+    "fp_5fpr": 0.004
+  }
+}
